@@ -40,7 +40,6 @@ public class QuizzesController : Controller
     }
 
     [HttpPost]
-    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Start(int quizId)
     {
         var userId = User.GetUserId();
@@ -69,7 +68,6 @@ public class QuizzesController : Controller
     }
 
     [HttpPost]
-    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Submit(SubmitQuizDto model)
     {
         var userId = User.GetUserId();
@@ -118,7 +116,6 @@ public class QuizzesController : Controller
     public IActionResult Create() => View();
 
     [HttpPost]
-    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(CreateQuizDto model)
     {
         if (!ModelState.IsValid) return View(model);
@@ -148,7 +145,6 @@ public class QuizzesController : Controller
     }
 
     [HttpPost]
-    [ValidateAntiForgeryToken]
     public async Task<IActionResult> AddQuestion(int quizId, CreateQuestionDto question)
     {
         ViewBag.QuizId = quizId;
@@ -171,7 +167,6 @@ public class QuizzesController : Controller
     }
 
     [HttpPost]
-    [ValidateAntiForgeryToken]
     public async Task<IActionResult> RemoveQuestion(int questionId, int quizId)
     {
         var userId = User.GetUserId();
@@ -188,7 +183,6 @@ public class QuizzesController : Controller
     }
 
     [HttpPost]
-    [ValidateAntiForgeryToken]
     public async Task<IActionResult> RemoveQuiz(int quizId)
     {
         var userId = User.GetUserId();
@@ -205,7 +199,6 @@ public class QuizzesController : Controller
     }
 
     [HttpPost]
-    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Publish(int id)
     {
         var userId = User.GetUserId();
@@ -233,7 +226,6 @@ public class QuizzesController : Controller
     }
 
     [HttpPost]
-    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, EditQuizDto dto)
     {
         if (!ModelState.IsValid) return View(dto with { Id = id });
@@ -264,7 +256,6 @@ public class QuizzesController : Controller
     }
 
     [HttpPost]
-    [ValidateAntiForgeryToken]
     public async Task<IActionResult> EditQuestion(int quizId, int id, EditQuestionDto dto)
     {
         if (!ModelState.IsValid) return View(dto with { QuizId = quizId });

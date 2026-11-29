@@ -849,6 +849,7 @@
       "QuizApp.Application/1.0.0": {
         "dependencies": {
           "FluentValidation": "12.2.0",
+          "FluentValidation.DependencyInjectionExtensions": "12.2.0",
           "Microsoft.EntityFrameworkCore": "10.0.14",
           "QuizApp.Domain": "1.0.0"
         },

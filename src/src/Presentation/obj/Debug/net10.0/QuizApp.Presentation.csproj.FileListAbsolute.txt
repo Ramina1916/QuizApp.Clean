@@ -298,10 +298,10 @@ E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentatio
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\staticwebassets.development.json
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\staticwebassets.build.endpoints.json
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\swae.build.ex.cache
-E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\QuizApp..AFCEB977.Up2Date
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\QuizApp.Presentation.dll
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\refint\QuizApp.Presentation.dll
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\QuizApp.Presentation.pdb
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\QuizApp.Presentation.genruntimeconfig.cache
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\ref\QuizApp.Presentation.dll
+E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
