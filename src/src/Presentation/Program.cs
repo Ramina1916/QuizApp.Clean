@@ -1,14 +1,18 @@
-using Microsoft.AspNetCore.Identity;
-using QuizApp.Infrastructure.Persistence;
 using FluentValidation.AspNetCore;
-using QuizApp.Infrastructure.Identity;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using QuizApp.Application.DI;
 using QuizApp.Infrastructure.DI;
+using QuizApp.Infrastructure.Identity;
+using QuizApp.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+});
+
 builder.Services.AddFluentValidationAutoValidation();
 
 
@@ -32,8 +36,7 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
     // Enable this after configuring an IEmailSender and confirmation workflow.
     options.SignIn.RequireConfirmedAccount = false;
     options.User.RequireUniqueEmail = true;
-})
-    .AddEntityFrameworkStores<ApplicationDbContext>();
+}).AddEntityFrameworkStores<ApplicationDbContext>();
 
 builder.Services.AddScoped<IUserClaimsPrincipalFactory<ApplicationUser>, ApplicationUserClaimsPrincipalFactory>();
 
