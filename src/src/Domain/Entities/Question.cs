@@ -1,4 +1,5 @@
 ﻿using QuizApp.Domain.Enums;
+using QuizApp.Domain.Exceptions;
 
 namespace QuizApp.Domain.Entities
 {
@@ -60,7 +61,7 @@ namespace QuizApp.Domain.Entities
             ArgumentNullException.ThrowIfNull(text);
 
             if (questionType != QuestionType && Options.Count > 0)
-                throw new InvalidOperationException("Cannot change type while options exist. Remove them first.");
+                throw new QuestionTypeChangeConflictException();
 
             text = text.Trim();
 
@@ -76,7 +77,7 @@ namespace QuizApp.Domain.Entities
             if (QuestionType == QuestionType.ShortAnswer)
                 isCorrect = true;
             else if (isCorrect && Options.Any(o => o.IsCorrect))
-                throw new InvalidOperationException("Only one correct answer allowed for this type.");
+                throw new DuplicateCorrectAnswerException();
 
             Options.Add(new AnswerOption(text, isCorrect));
         }
@@ -107,22 +108,13 @@ namespace QuizApp.Domain.Entities
         private static void Validate(string text, QuestionType questionType, int points)
         {
             if (string.IsNullOrWhiteSpace(text) || text.Length > 1000)
-                throw new ArgumentException(
-                    "Question text is required and must be 1000 characters or less.",
-                    nameof(text));
+                throw new ArgumentException("Question text is required and must be 1000 characters or less.", nameof(text));
 
-            if (!Enum.IsDefined(questionType) ||
-                questionType == QuestionType.Unspecified)
-            {
-                throw new ArgumentException(
-                    "A valid question type is required.",
-                    nameof(questionType));
-            }
+            if (!Enum.IsDefined(questionType) || questionType == QuestionType.Unspecified)
+                throw new ArgumentException("A valid question type is required.", nameof(questionType));
 
             if (points < 1 || points > 100)
-                throw new ArgumentOutOfRangeException(
-                    nameof(points),
-                    "Points must be between 1 and 100.");
+                throw new ArgumentOutOfRangeException(nameof(points), "Points must be between 1 and 100.");
         }
     }
 }
