@@ -1,4 +1,5 @@
-﻿using System;
+﻿using QuizApp.Domain.Exceptions;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -61,7 +62,7 @@ namespace QuizApp.Domain.Entities
                 return;
 
             if (now < ExpiresAt)
-                throw new InvalidOperationException("The attempt has not expired.");
+                throw new AttemptNotExpiredException();
 
             CompletedAt = now;
         }
@@ -71,10 +72,10 @@ namespace QuizApp.Domain.Entities
             ArgumentNullException.ThrowIfNull(answers);
 
             if (IsCompleted)
-                throw new InvalidOperationException("The attempt has already been completed.");
+                throw new AttemptAlreadyCompletedException();
 
             if (DateTime.UtcNow > ExpiresAt)
-                throw new InvalidOperationException("The attempt has expired and cannot be completed.");
+                throw new AttemptExpiredException();
 
             if (score < 0 || score > MaxScore)
                 throw new ArgumentOutOfRangeException(nameof(score));
@@ -83,7 +84,7 @@ namespace QuizApp.Domain.Entities
 
 
             if (MaxScore > 0 && answerList.Count == 0)
-                throw new InvalidOperationException("Cannot complete a scored attempt with zero answers.");
+                throw new EmptySubmissionException();
 
             Answers.Clear();
             foreach (var answer in answerList)

@@ -10,5 +10,4 @@ namespace QuizApp.Domain.Exceptions
         {
         }
     }
-
 }
