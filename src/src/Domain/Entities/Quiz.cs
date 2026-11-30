@@ -1,5 +1,5 @@
 ﻿using QuizApp.Domain.Enums;
-
+using QuizApp.Domain.Exceptions;
 namespace QuizApp.Domain.Entities
 {
     public class Quiz
@@ -64,7 +64,7 @@ namespace QuizApp.Domain.Entities
 
         public void UpdateDetails(string title, string? description, string category, DifficultyLevel difficulty, int timeLimitMinutes)
         {
-            if (Status == QuizStatus.Active) throw new InvalidOperationException("Cannot edit a published quiz.");
+            if (Status == QuizStatus.Active) throw new QuizNotEditableException();
 
             ArgumentNullException.ThrowIfNull(title);
             ArgumentNullException.ThrowIfNull(category);
@@ -85,19 +85,21 @@ namespace QuizApp.Domain.Entities
         public void Publish()
         {
             if (Status != QuizStatus.Draft)
-                throw new InvalidOperationException(
-                    "Only draft quizzes can be published.");
+                throw new QuizCannotBePublishedException(); // Keep this one, it's a distinct state error
 
             foreach (var q in Questions)
             {
                 if (q.QuestionType == QuestionType.MultipleChoice && q.Options.Count < 2)
-                    throw new InvalidOperationException("MC needs ≥2 options.");
+                    throw new InvalidQuestionConfigurationException("Multiple Choice question needs ≥ 2 options.");
+
                 if (q.QuestionType is QuestionType.MultipleChoice or QuestionType.TrueFalse
                     && q.Options.Count(o => o.IsCorrect) != 1)
-                    throw new InvalidOperationException("Needs exactly one correct answer.");
+                    throw new InvalidQuestionConfigurationException("Question needs exactly one correct answer.");
+
                 if (q.QuestionType == QuestionType.ShortAnswer && !q.Options.Any())
-                    throw new InvalidOperationException("Short Answer needs an acceptable answer.");
+                    throw new InvalidQuestionConfigurationException("Short Answer question needs an acceptable answer.");
             }
+
             Status = QuizStatus.Active;
         }
 
