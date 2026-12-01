@@ -1,4 +1,5 @@
 ﻿using QuizApp.Application.DTOs.Quiz;
+using QuizApp.Application.Exceptions;
 using QuizApp.Application.Interfaces;
 using QuizApp.Domain.Entities;
 using QuizApp.Domain.Enums;
@@ -88,8 +89,7 @@ namespace QuizApp.Application.Services
 
             if (quiz is null)
             {
-                throw new InvalidOperationException(
-                    "The quiz was not found or is not editable.");
+                throw new EntityNotFoundException("Quiz", quizId);
             }
 
             var validOptions = (newQuestion.Options ?? new List<OptionSlotDto>())
@@ -119,7 +119,7 @@ namespace QuizApp.Application.Services
                  .GetDraftQuestionForOwnerAsync(questionId, quizId, userId);
 
             if (question is null)
-                throw new InvalidOperationException("Question not found or not editable.");
+                throw new EntityNotFoundException("Question", questionId);
 
             question.Delete();
 
@@ -133,7 +133,7 @@ namespace QuizApp.Application.Services
                  .GetQuizForOwnerAsync(quizId, userId);
 
             if (quiz is null)
-                throw new InvalidOperationException("Quiz not found or not yours.");
+                throw new EntityNotFoundException("Quiz", quizId);
 
             quiz.Delete();
 
@@ -146,8 +146,7 @@ namespace QuizApp.Application.Services
                 .GetDraftQuizForOwnerAsync(quizId, userId);
 
             if (quiz is null)
-                throw new InvalidOperationException(
-                    "Quiz not found, not yours, or already published.");
+                throw new EntityNotFoundException("Quiz", quizId);
 
             quiz.Publish();
 
@@ -178,8 +177,7 @@ namespace QuizApp.Application.Services
             var quiz = await _quizRepository.GetDraftQuizForOwnerAsync(quizId, userId);
 
             if (quiz is null)
-                throw new InvalidOperationException(
-                    "Quiz not found or you are not authorised to edit it.");
+                throw new EntityNotFoundException("Quiz", quizId);
 
             quiz.UpdateDetails(dto.Title, dto.Description, dto.Category, dto.Difficulty, dto.TimeLimitMinutes);
             await _unitOfWork.SaveChangesAsync();
@@ -191,8 +189,7 @@ namespace QuizApp.Application.Services
             var question = await _quizRepository.GetQuestionForEditAsync(questionId,quizId, userId);
 
             if (question is null)
-                throw new InvalidOperationException(
-                    "Question not found or you are not authorised to edit it.");
+                throw new EntityNotFoundException("Question", questionId);
 
 
             return new EditQuestionDto
@@ -218,8 +215,7 @@ namespace QuizApp.Application.Services
                 .GetDraftQuestionForOwnerAsync(questionId, quizId, userId);
 
             if (question is null)
-                throw new InvalidOperationException(
-                    "Question not found or you are not authorised to edit it.");
+                throw new EntityNotFoundException("Question", questionId);
 
 
             question.ClearOptions();
