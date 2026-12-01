@@ -3,6 +3,8 @@ using QuizApp.Application.DTOs.Quiz;
 using QuizApp.Application.DTOs.Grading;
 using QuizApp.Application.Interfaces;
 using QuizApp.Domain.Entities;
+using QuizApp.Domain.Exceptions;
+using QuizApp.Application.Exceptions;
 
 namespace QuizApp.Application.Services
 {
@@ -57,7 +59,7 @@ namespace QuizApp.Application.Services
         {
             var quiz = await _quizRepository.GetActiveQuizForAttemptAsync(quizId);
 
-            if (quiz is null) throw new InvalidOperationException("Quiz not available.");
+            if (quiz is null) throw new EntityNotFoundException("Quiz", quizId);
 
             var startedAt = DateTime.UtcNow;
 
@@ -80,7 +82,7 @@ namespace QuizApp.Application.Services
             var attempt = await _quizAttemptRepository.GetForSubmissionAsync(attemptId, userId);
 
             if (attempt is null)
-                throw new InvalidOperationException("Attempt not found, already completed, or you are not authorized.");
+                throw new EntityNotFoundException("Attempt", attemptId);
 
             if (attempt.CompletedAt is not null)
                 return attempt.Id;
@@ -89,7 +91,7 @@ namespace QuizApp.Application.Services
             {
                 attempt.Expire(DateTime.UtcNow);
                 await _unitOfWork.SaveChangesAsync();
-                throw new InvalidOperationException("Submission rejected: Time limit exceeded.");
+                throw new AttemptExpiredException();
             }
 
 
@@ -103,13 +105,13 @@ namespace QuizApp.Application.Services
             // heck if the user submitted an answer for attempt Question ID that doesn't belong to this quiz
             if (submittedQuestionIds.Any(id => !validQuestionIds.Contains(id)))
             {
-                throw new InvalidOperationException("Submission rejected: Invalid question data detected.");
+                throw new SubmissionRejectedException("Submission rejected: Invalid question data detected.");
             }
 
             // Check for duplicate answers (e.g., attempt manipulated payload sending two answers for Question #1)
             if (submittedQuestionIds.Count != submittedQuestionIds.Distinct().Count())
             {
-                throw new InvalidOperationException("Submission rejected: Duplicate answers detected.");
+                throw new SubmissionRejectedException("Submission rejected: Duplicate answers detected.");
             }
 
             var result = _grading.Grade(attempt.Quiz, answers);
