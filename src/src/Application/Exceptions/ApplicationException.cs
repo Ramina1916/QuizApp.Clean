@@ -4,11 +4,10 @@ using System.Text;
 
 namespace QuizApp.Application.Exceptions
 {
-    public abstract class ApplicationException : Exception
+    public abstract class BaseApplicationException : Exception
     {
-        protected ApplicationException(string message) : base(message)
+        protected BaseApplicationException(string message) : base(message)
         {
-
         }
     }
 }
