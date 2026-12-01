@@ -10,6 +10,10 @@ namespace QuizApp.Application.Services
     {
         public GradingResultDto Grade(Quiz quiz, List<SubmittedAnswerDto> submissions)
         {
+            // Validate inputs
+            ArgumentNullException.ThrowIfNull(quiz);
+            ArgumentNullException.ThrowIfNull(submissions);
+
             var truthAnswers = quiz.Questions.ToDictionary(q => q.Id); // Create a dictionary of questions for quick lookup
             int maxScore = quiz.Questions.Sum(q => q.Points); // sum of all points in the quiz
             int earnedScore = 0;
