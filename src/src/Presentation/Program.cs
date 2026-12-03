@@ -5,6 +5,7 @@ using QuizApp.Application.DI;
 using QuizApp.Infrastructure.DI;
 using QuizApp.Infrastructure.Identity;
 using QuizApp.Infrastructure.Persistence;
+using QuizApp.Presentation.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +16,8 @@ builder.Services.AddControllersWithViews(options =>
 
 builder.Services.AddFluentValidationAutoValidation();
 
+// Register global exception handling
+builder.Services.AddGlobalExceptionHandling();
 
 // Add layer-base extension methods
 builder.Services.AddInfrastructureServices(builder.Configuration);
@@ -49,23 +52,19 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.AccessDeniedPath = "/Identity/Account/AccessDenied";
 });
 
+
 var app = builder.Build();
+app.UseExceptionHandler();
 
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
-
 app.UseRouting();
-
 app.UseAuthentication();
-
 app.UseAuthorization();
-
 app.UseHttpsRedirection();
 app.MapStaticAssets();
-
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Quizzes}/{action=Index}/{id?}"
