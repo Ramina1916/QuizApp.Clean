@@ -34,7 +34,7 @@ namespace QuizApp.Application.Services
             {
                 attempt.Expire(DateTime.UtcNow);
                 await _unitOfWork.SaveChangesAsync();
-                return null;
+                throw new AttemptExpiredException();
             }
 
             return new TakeQuizDto(
@@ -102,7 +102,7 @@ namespace QuizApp.Application.Services
 
             var submittedQuestionIds = answers.Select(a => a.QuestionId).ToList();
 
-            // heck if the user submitted an answer for attempt Question ID that doesn't belong to this quiz
+            // check if the user submitted an answer for attempt Question ID that doesn't belong to this quiz
             if (submittedQuestionIds.Any(id => !validQuestionIds.Contains(id)))
             {
                 throw new SubmissionRejectedException("Submission rejected: Invalid question data detected.");
