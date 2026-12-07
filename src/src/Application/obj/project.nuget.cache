@@ -1,10 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "EYFbr9J08Cw=",
+  "dgSpecHash": "zjAY9Oifm/I=",
   "success": true,
   "projectFilePath": "E:\\Programming\\BackEnd\\C# practice\\C# exercise\\QuizApp.Clean\\src\\src\\Application\\QuizApp.Application.csproj",
   "expectedPackageFiles": [
     "D:\\NuGetPackages\\fluentvalidation\\12.2.0\\fluentvalidation.12.2.0.nupkg.sha512",
+    "D:\\NuGetPackages\\fluentvalidation.dependencyinjectionextensions\\12.2.0\\fluentvalidation.dependencyinjectionextensions.12.2.0.nupkg.sha512",
     "D:\\NuGetPackages\\microsoft.entityframeworkcore\\10.0.14\\microsoft.entityframeworkcore.10.0.14.nupkg.sha512",
     "D:\\NuGetPackages\\microsoft.entityframeworkcore.abstractions\\10.0.14\\microsoft.entityframeworkcore.abstractions.10.0.14.nupkg.sha512",
     "D:\\NuGetPackages\\microsoft.entityframeworkcore.analyzers\\10.0.14\\microsoft.entityframeworkcore.analyzers.10.0.14.nupkg.sha512",

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("QuizApp.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+af142a5dc6972e3752be4c1360a2c156134e53e9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5ed05a47f0f8e918af201ab724810119235bec66")]
 [assembly: System.Reflection.AssemblyProductAttribute("QuizApp.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("QuizApp.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
