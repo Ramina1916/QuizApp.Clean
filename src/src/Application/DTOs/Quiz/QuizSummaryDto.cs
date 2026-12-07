@@ -8,7 +8,7 @@ namespace QuizApp.Application.DTOs.Quiz
       It is "lightweight". We only need the QuestionCount, not the actual questions,
      so we don't waste database resources loading them.
     */
-    int Id,
+    Guid PublicId,
     string Title,
     string? Description,
     string Category,

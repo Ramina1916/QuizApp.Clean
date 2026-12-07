@@ -9,22 +9,22 @@ namespace QuizApp.Application.Interfaces
         */
 
         Task<List<QuizSummaryDto>> GetActiveQuizzesAsync();
-        Task<QuizDetailsDto?> GetQuizDetailsAsync(int quizId, string userId);
-        Task<int> CreateQuizAsync(CreateQuizDto command, string userId);
-        Task AddQuestionAsync(int quizId, string userId, CreateQuestionDto newQuestion);
+        Task<QuizDetailsDto?> GetQuizDetailsAsync(Guid publicId, string userId);
+        Task<Guid> CreateQuizAsync(CreateQuizDto newQuiz, string userId);
+        Task AddQuestionAsync(Guid quizPublicId, string userId, CreateQuestionDto newQuestion);
 
-        Task<int> RemoveQuestionAsync(int questionId, int quizId, string userId);
+        Task<Guid> RemoveQuestionAsync(int questionId, Guid quizPublicId, string userId);
 
-        Task RemoveQuizAsync(int quizId, string userId);
+        Task RemoveQuizAsync(Guid quizPublicId, string userId);
 
-        Task PublishAsync(int quizId, string userId);
+        Task PublishAsync(Guid quizPublicId, string userId);
 
-        Task<EditQuizDto?> GetQuizForEditAsync(int quizId, string userId); 
+        Task<EditQuizDto?> GetQuizForEditAsync(Guid publicId, string userId);
 
-        Task UpdateQuizAsync(int quizId, string userId, EditQuizDto dto);
+        Task UpdateQuizAsync(Guid quizPublicId, string userId, EditQuizDto dto);
 
-        Task<EditQuestionDto> GetQuestionForEditAsync(int questionId, int quizId, string userId);
+        Task<EditQuestionDto> GetQuestionForEditAsync(int questionId, Guid quizPublicId, string userId);
 
-        Task UpdateQuestionAsync(int questionId, int quizId, string userId, EditQuestionDto dto);
+        Task UpdateQuestionAsync(int questionId, Guid quizPublicId, string userId, EditQuestionDto dto);
     }
 }

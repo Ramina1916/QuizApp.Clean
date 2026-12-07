@@ -8,7 +8,7 @@ namespace QuizApp.Application.DTOs.Quiz
     public record EditQuestionDto
     (
         int Id,
-        int QuizId,
+        Guid QuizPublicId,
         string Text,
         QuestionType QuestionType,
         int Points,

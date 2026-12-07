@@ -16,7 +16,7 @@ namespace QuizApp.Application.Services
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<int> CreateQuizAsync(CreateQuizDto newQuiz, string userId)
+        public async Task<Guid> CreateQuizAsync(CreateQuizDto newQuiz, string userId)
         {
             var quiz = new Quiz(
                 newQuiz.Title,
@@ -26,10 +26,10 @@ namespace QuizApp.Application.Services
                 newQuiz.TimeLimitMinutes,
                 userId
                 );
-           
+
             _quizRepository.Add(quiz);
             await _unitOfWork.SaveChangesAsync();
-            return quiz.Id;
+            return quiz.PublicId;
         }
 
         public async Task<List<QuizSummaryDto>> GetActiveQuizzesAsync()
@@ -38,7 +38,7 @@ namespace QuizApp.Application.Services
 
             return quizzes
                 .Select(q => new QuizSummaryDto(
-                    q.Id,
+                    q.PublicId,
                     q.Title,
                     q.Description,
                     q.Category,
@@ -49,15 +49,15 @@ namespace QuizApp.Application.Services
                 .ToList();
         }
 
-        public async Task<QuizDetailsDto?> GetQuizDetailsAsync(int quizId, string userId)
+        public async Task<QuizDetailsDto?> GetQuizDetailsAsync(Guid publicId, string userId)
         {
-            var quiz = await _quizRepository.GetQuizDetailsAsync(quizId, userId);
+            var quiz = await _quizRepository.GetQuizDetailsAsync(publicId, userId);
 
             if (quiz is null)
                 return null;
 
             return new QuizDetailsDto(
-                quiz.Id,
+                quiz.PublicId,
                 quiz.Title,
                 quiz.Description,
                 quiz.Category,
@@ -80,26 +80,26 @@ namespace QuizApp.Application.Services
             );
         }
 
-        public async Task AddQuestionAsync(int quizId, string userId, CreateQuestionDto newQuestion)
+        public async Task AddQuestionAsync(Guid quizPublicId, string userId, CreateQuestionDto newQuestion)
         {
             ArgumentNullException.ThrowIfNull(newQuestion);
 
             var quiz = await _quizRepository
-            .GetDraftQuizForOwnerAsync(quizId, userId);
+            .GetDraftQuizForOwnerAsync(quizPublicId, userId);
 
             if (quiz is null)
             {
-                throw new EntityNotFoundException("Quiz", quizId);
+                throw new EntityNotFoundException("Quiz", quizPublicId);
             }
 
             var validOptions = (newQuestion.Options ?? new List<OptionSlotDto>())
                 .Where(o => o != null && !string.IsNullOrWhiteSpace(o.Text))
                 .ToList();
 
-            var order = await _quizRepository.GetQuestionCountAsync(quizId);
-            
+            var order = await _quizRepository.GetQuestionCountAsync(quizPublicId);
+
             var questionEntity = new Question(
-                quizId,
+                quiz.Id,
                 newQuestion.Text.Trim(),
                 newQuestion.QuestionType,
                 order,
@@ -113,10 +113,10 @@ namespace QuizApp.Application.Services
             await _unitOfWork.SaveChangesAsync();
         }
 
-        public async Task<int> RemoveQuestionAsync(int questionId, int quizId, string userId)
+        public async Task<Guid> RemoveQuestionAsync(int questionId, Guid quizPublicId, string userId)
         {
             var question = await _quizRepository
-                 .GetDraftQuestionForOwnerAsync(questionId, quizId, userId);
+                 .GetDraftQuestionForOwnerAsync(questionId, quizPublicId, userId);
 
             if (question is null)
                 throw new EntityNotFoundException("Question", questionId);
@@ -124,44 +124,39 @@ namespace QuizApp.Application.Services
             question.Delete();
 
             await _unitOfWork.SaveChangesAsync();
-            return quizId;
+            return quizPublicId;
         }
 
-        public async Task RemoveQuizAsync(int quizId, string userId)
+        public async Task RemoveQuizAsync(Guid quizPublicId, string userId)
         {
-            var quiz = await _quizRepository
-                 .GetQuizForOwnerAsync(quizId, userId);
-
-            if (quiz is null)
-                throw new EntityNotFoundException("Quiz", quizId);
+            var quiz = await _quizRepository.GetQuizForOwnerAsync(quizPublicId, userId);
+            if (quiz is null) throw new EntityNotFoundException("Quiz", quizPublicId);
 
             quiz.Delete();
-
             await _unitOfWork.SaveChangesAsync();
         }
 
-        public async Task PublishAsync(int quizId, string userId)
+        public async Task PublishAsync(Guid quizPublicId, string userId)
         {
             var quiz = await _quizRepository
-                .GetDraftQuizForOwnerAsync(quizId, userId);
+                .GetDraftQuizForOwnerAsync(quizPublicId, userId);
 
             if (quiz is null)
-                throw new EntityNotFoundException("Quiz", quizId);
+                throw new EntityNotFoundException("Quiz", quizPublicId);
 
             quiz.Publish();
-
             await _unitOfWork.SaveChangesAsync();
         }
 
-        public async Task<EditQuizDto?> GetQuizForEditAsync(int quizId, string userId)
+        public async Task<EditQuizDto?> GetQuizForEditAsync(Guid publicId, string userId)
         {
-            var quiz = await _quizRepository.GetQuizForEditAsync(quizId, userId);
+            var quiz = await _quizRepository.GetQuizForEditAsync(publicId, userId);
 
             if (quiz is null)
                 return null;
 
             return new EditQuizDto(
-                Id: quiz.Id,
+                PublicId: quiz.PublicId,
                 Title: quiz.Title,
                 Description: quiz.Description,
                 Category: quiz.Category,
@@ -170,61 +165,45 @@ namespace QuizApp.Application.Services
             );
         }
 
-        public async Task UpdateQuizAsync(int quizId, string userId, EditQuizDto dto)
+        public async Task UpdateQuizAsync(Guid quizPublicId, string userId, EditQuizDto dto)
         {
             ArgumentNullException.ThrowIfNull(dto);
 
-            var quiz = await _quizRepository.GetDraftQuizForOwnerAsync(quizId, userId);
-
-            if (quiz is null)
-                throw new EntityNotFoundException("Quiz", quizId);
+            var quiz = await _quizRepository.GetDraftQuizForOwnerAsync(quizPublicId, userId);
+            if (quiz is null) throw new EntityNotFoundException("Quiz", quizPublicId);
 
             quiz.UpdateDetails(dto.Title, dto.Description, dto.Category, dto.Difficulty, dto.TimeLimitMinutes);
             await _unitOfWork.SaveChangesAsync();
-
         }
 
-        public async Task<EditQuestionDto> GetQuestionForEditAsync(int questionId, int quizId, string userId)
+        public async Task<EditQuestionDto> GetQuestionForEditAsync(int questionId, Guid quizPublicId, string userId)
         {
-            var question = await _quizRepository.GetQuestionForEditAsync(questionId,quizId, userId);
-
-            if (question is null)
-                throw new EntityNotFoundException("Question", questionId);
-
+            var question = await _quizRepository.GetQuestionForEditAsync(questionId, quizPublicId, userId);
+            if (question is null) throw new EntityNotFoundException("Question", questionId);
 
             return new EditQuestionDto
             (
                 Id: question.Id,
-                QuizId: question.QuizId,
+                QuizPublicId: question.Quiz.PublicId,
                 Text: question.Text,
                 QuestionType: question.QuestionType,
                 Points: question.Points,
-                Options: question.Options
-                .Select(q => new OptionSlotDto(
-                    Text: q.Text,
-                    IsCorrect: q.IsCorrect
-                )).ToList()
+                Options: question.Options.Select(q => new OptionSlotDto(q.Text, q.IsCorrect)).ToList()
             );
         }
 
-        public async Task UpdateQuestionAsync(int questionId, int quizId, string userId, EditQuestionDto dto)
+        public async Task UpdateQuestionAsync(int questionId, Guid quizPublicId, string userId, EditQuestionDto dto)
         {
             ArgumentNullException.ThrowIfNull(dto);
 
-            var question = await _quizRepository
-                .GetDraftQuestionForOwnerAsync(questionId, quizId, userId);
-
-            if (question is null)
-                throw new EntityNotFoundException("Question", questionId);
-
+            var question = await _quizRepository.GetDraftQuestionForOwnerAsync(questionId, quizPublicId, userId);
+            if (question is null) throw new EntityNotFoundException("Question", questionId);
 
             question.ClearOptions();
             question.UpdateDetails(dto.Text, dto.Points, dto.QuestionType);
 
             foreach (var slot in dto.Options.Where(o => !string.IsNullOrWhiteSpace(o.Text)))
-            {
-                question.AddOption(slot.Text, slot.IsCorrect);  // domain decides correctness rules
-            }
+                question.AddOption(slot.Text, slot.IsCorrect);
 
             await _unitOfWork.SaveChangesAsync();
         }

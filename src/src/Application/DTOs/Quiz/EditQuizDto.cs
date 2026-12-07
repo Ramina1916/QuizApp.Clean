@@ -3,7 +3,7 @@
 namespace QuizApp.Application.DTOs.Quiz
 {
     public record EditQuizDto(
-        int Id,
+        Guid PublicId,
         string Title,
         string? Description,
         string Category,
