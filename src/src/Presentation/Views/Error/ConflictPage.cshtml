@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Conflicting change";
+
+    var content = new ErrorPageContent(
+        StatusLabel: "Error 409",
+        Heading: "This item changed while you worked",
+        Message: "Another action updated it at the same time. Reload the page to see the latest version, then try again.",
+        ImageFile: "409.png",
+        Theme: "409");
+}
+
+<partial name="_ErrorCard" model="content" />

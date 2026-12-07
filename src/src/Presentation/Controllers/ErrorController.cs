@@ -6,36 +6,19 @@ namespace QuizApp.Presentation.Controllers
     [AllowAnonymous]
     public class ErrorController : Controller
     {
-        [HttpGet("/Error/404")]
-        public IActionResult NotFoundPage()
-        {
-            return View("NotFound");
-        }
+        [Route("/Error/404")]
+        public IActionResult NotFoundPage() => View();
 
-        [HttpGet("/Error/400")]
-        public IActionResult BadRequest(string? message)
-        {
-            ViewBag.ErrorMessage = message ?? "Invalid request.";
-            return View("BadRequest");
-        }
+        [Route("/Error/400")]
+        public IActionResult BadRequestPage() => View();
 
-        [HttpGet("/Error/409")]
-        public IActionResult Conflict(string? message)
-        {
-            ViewBag.ErrorMessage = message ?? "Resource conflict.";
-            return View("Conflict");
-        }
+        [Route("/Error/409")]
+        public IActionResult ConflictPage() => View();
 
-        [HttpGet("/Error/500")]
-        public IActionResult InternalError()
-        {
-            return View("InternalError");
-        }
+        [Route("/Error/500")]
+        public IActionResult InternalErrorPage() => View();
 
-        [HttpGet("/Error/TimeExpired")]
-        public IActionResult TimeExpired()
-        {
-            return View("TimeExpired");
-        }
+        [Route("/Error/TimeExpired")]
+        public IActionResult TimeExpiredPage() => View();
     }
 }

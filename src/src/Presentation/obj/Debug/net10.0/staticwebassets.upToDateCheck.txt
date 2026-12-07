@@ -1,6 +1,7 @@
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\wwwroot\lib\jquery\dist\jquery.slim.min.js
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css.map
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\wwwroot\lib\jquery\dist\jquery.js
+E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\wwwroot\css\error.css
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css.map
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css.map
@@ -31,6 +32,7 @@ E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentatio
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css.map
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
+E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\wwwroot\js\error.js
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\wwwroot\lib\bootstrap\dist\css\bootstrap.css
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css.map
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js.map
@@ -60,8 +62,15 @@ E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentatio
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\wwwroot\lib\jquery-validation\dist\jquery.validate.min.js
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css.map
+wwwroot\css\error.css
 wwwroot\css\site.css
 wwwroot\favicon.ico
+wwwroot\images\errors\400.png
+wwwroot\images\errors\404.png
+wwwroot\images\errors\409.png
+wwwroot\images\errors\500.png
+wwwroot\images\errors\time-expired.png
+wwwroot\js\error.js
 wwwroot\js\site.js
 wwwroot\lib\bootstrap\LICENSE
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css

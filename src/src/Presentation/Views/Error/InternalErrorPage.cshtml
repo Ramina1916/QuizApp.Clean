@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Something went wrong";
+
+    var content = new ErrorPageContent(
+        StatusLabel: "Error 500",
+        Heading: "Something went wrong on our side",
+        Message: "We cannot complete your request right now. The fault is not yours. Wait a moment and try again.",
+        ImageFile: "500.png",
+        Theme: "500");
+}
+
+<partial name="_ErrorCard" model="content" />

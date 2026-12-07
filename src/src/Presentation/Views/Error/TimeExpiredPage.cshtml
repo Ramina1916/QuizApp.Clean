@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Time is up";
+
+    var content = new ErrorPageContent(
+        StatusLabel: "Time expired",
+        Heading: "Your time is up",
+        Message: "The time for this action has ended, so it cannot be completed. Go back to start again.",
+        ImageFile: "time-expired.png",
+        Theme: "time-expired");
+}
+
+<partial name="_ErrorCard" model="content" />

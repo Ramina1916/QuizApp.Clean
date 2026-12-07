@@ -19,6 +19,7 @@ builder.Services.AddFluentValidationAutoValidation();
 // Register global exception handling
 builder.Services.AddGlobalExceptionHandling();
 
+
 // Add layer-base extension methods
 builder.Services.AddInfrastructureServices(builder.Configuration);
 builder.Services.AddApplicationServices();
@@ -55,7 +56,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 var app = builder.Build();
 app.UseExceptionHandler();
-
+app.UseStatusCodePagesWithReExecute("/Error/{0}");
 if (!app.Environment.IsDevelopment())
 {
     app.UseHsts();

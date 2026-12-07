@@ -1,0 +1,21 @@
+@model ErrorPageContent
+
+<main class="error-page error-page--@Model.Theme">
+    <section class="error-card" aria-labelledby="error-heading">
+        <img class="error-card__art"
+             src="@Url.Content($"~/images/errors/{Model.ImageFile}")"
+             asp-append-version="true"
+             width="480"
+             height="360"
+             alt="" />
+
+        <p class="error-card__code">@Model.StatusLabel</p>
+        <h1 id="error-heading" class="error-card__title">@Model.Heading</h1>
+        <p class="error-card__text">@Model.Message</p>
+
+        <div class="error-card__actions">
+            <a class="btn btn--primary" href="~/">Back to home</a>
+            <button type="button" class="btn btn--ghost" data-action="go-back" hidden>Go back</button>
+        </div>
+    </section>
+</main>

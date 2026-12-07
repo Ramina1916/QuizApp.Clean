@@ -1,0 +1,198 @@
+/* Error pages. Self-contained: no framework needed. */
+
+:root {
+    color-scheme: light dark;
+    --page-bg: #f1f5f9;
+    --card-bg: #ffffff;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #e2e8f0;
+    --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    --focus: #0f172a;
+    --accent: #4f46e5;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page-bg: #0b1120;
+        --card-bg: #111a2e;
+        --text: #f1f5f9;
+        --text-muted: #a9b5c9;
+        --border: #25324d;
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        --focus: #f1f5f9;
+    }
+}
+
+/* One accent colour per page. Each one keeps 4.5:1 contrast with white text. */
+.error-page--404 { --accent: #4f46e5; }
+.error-page--400 { --accent: #b45309; }
+.error-page--409 { --accent: #7c3aed; }
+.error-page--500 { --accent: #be123c; }
+.error-page--time-expired { --accent: #0f766e; }
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+    background: var(--page-bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.error-page {
+    width: 100%;
+    max-width: 560px;
+}
+
+.error-card {
+    padding: 28px 28px 36px;
+    text-align: center;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-top: 6px solid var(--accent);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    animation: error-rise 0.45s ease-out both;
+}
+
+.error-card__art {
+    display: block;
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    margin: 0 auto 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+    .error-card__art {
+        filter: brightness(0.92);
+    }
+}
+
+.error-card__code {
+    display: inline-block;
+    margin: 0 0 12px;
+    padding: 4px 14px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: 999px;
+}
+
+.error-card__title {
+    margin: 0 0 12px;
+    font-size: clamp(1.5rem, 1.1rem + 2vw, 2rem);
+    line-height: 1.2;
+}
+
+.error-card__text {
+    max-width: 42ch;
+    margin: 0 auto 28px;
+    font-size: 1.0625rem;
+    color: var(--text-muted);
+}
+
+.error-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 22px;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    transition: transform 0.12s ease, filter 0.12s ease, border-color 0.12s ease;
+}
+
+.btn[hidden] {
+    display: none;
+}
+
+.btn--primary {
+    color: #ffffff;
+    background: var(--accent);
+}
+
+.btn--primary:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.btn--ghost {
+    color: var(--text);
+    background: transparent;
+    border-color: var(--border);
+}
+
+.btn--ghost:hover {
+    border-color: var(--accent);
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+
+@keyframes error-rise {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .error-card {
+        animation: none;
+    }
+
+    .btn {
+        transition: none;
+    }
+
+    .btn--primary:hover {
+        transform: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .error-card {
+        padding: 20px 18px 28px;
+    }
+
+    .error-card__actions .btn {
+        width: 100%;
+    }
+}

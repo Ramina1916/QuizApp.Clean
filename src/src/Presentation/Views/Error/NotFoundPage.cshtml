@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Page not found";
+
+    var content = new ErrorPageContent(
+        StatusLabel: "Error 404",
+        Heading: "Page not found",
+        Message: "The page you want is not here. The link is out of date or the address has a typo.",
+        ImageFile: "404.png",
+        Theme: "404");
+}
+
+<partial name="_ErrorCard" model="content" />

@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Request not accepted";
+
+    var content = new ErrorPageContent(
+        StatusLabel: "Error 400",
+        Heading: "We could not process your request",
+        Message: "Something in the request was not valid. Go back, check what you entered, and try again.",
+        ImageFile: "400.png",
+        Theme: "400");
+}
+
+<partial name="_ErrorCard" model="content" />
