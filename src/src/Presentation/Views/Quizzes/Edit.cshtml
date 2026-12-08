@@ -8,7 +8,7 @@
 
     <a asp-controller="Quizzes"
        asp-action="Details"
-       asp-route-id="@Model.Id">
+       asp-route-quizPublicId="@Model.PublicId">
         ← Back to quiz details
     </a>
 
@@ -20,12 +20,10 @@
 
         <form asp-controller="Quizzes"
               asp-action="Edit"
-              asp-route-id="@Model.Id"
+              asp-route-quizPublicId="@Model.PublicId"
               method="post">
 
             @Html.AntiForgeryToken()
-
-            <input type="hidden" asp-for="Id" />
 
             <div asp-validation-summary="ModelOnly"
                  class="text-danger">
@@ -121,7 +119,7 @@
 
                 <a asp-controller="Quizzes"
                    asp-action="Details"
-                   asp-route-id="@Model.Id"
+                   asp-route-quizPublicId="@Model.PublicId"
                    class="btn btn-secondary">
                     Cancel
                 </a>

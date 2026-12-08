@@ -1,11 +1,99 @@
 ﻿@model IEnumerable<QuizApp.Application.DTOs.Quiz.QuizSummaryDto>
+@using QuizApp.Domain.Enums
+
 @{
-    ViewData["Title"] = "Quizzes";
+    ViewData["Title"] = "Explore Quizzes";
 }
-@foreach (var quiz in Model)
-{
-    <div class="quiz-summary">
-        <h2>@quiz.Title</h2>
-        <p>@quiz.Category</p>
+
+<div class="container py-5">
+    <!-- Header Section -->
+    <div class="row mb-5 align-items-center">
+        <div class="col-md-8">
+            <h1 class="display-5 fw-bold text-primary">Explore Quizzes</h1>
+            <p class="lead text-muted mb-0">Test your knowledge with our interactive challenges.</p>
+        </div>
+        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Quizzes" asp-action="Create" class="btn btn-primary btn-lg shadow-sm">
+                    <i class="bi bi-plus-circle"></i> Create New Quiz
+                </a>
+            }
+        </div>
     </div>
-}
+
+    <!-- Empty State -->
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <div class="display-1 text-muted mb-3">📭</div>
+            <h3 class="fw-bold">No quizzes available yet.</h3>
+            <p class="text-muted">Check back later for new challenges, or create your own!</p>
+        </div>
+    }
+    else
+    {
+        <!-- Quiz Grid -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @foreach (var quiz in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 quiz-card">
+                        <div class="card-header bg-transparent border-0 pt-4 px-4 d-flex justify-content-between align-items-start">
+                            <span class="badge bg-primary-subtle text-primary-emphasis rounded-pill px-3 py-2">
+                                @quiz.Category
+                            </span>
+                            <span class="badge @(quiz.Difficulty switch {
+                                DifficultyLevel.Easy => "bg-success-subtle text-success-emphasis",
+                                DifficultyLevel.Medium => "bg-warning-subtle text-warning-emphasis",
+                                DifficultyLevel.Hard => "bg-danger-subtle text-danger-emphasis",
+                                _ => "bg-secondary-subtle text-secondary-emphasis"
+                            }) rounded-pill px-3 py-2">
+                                @quiz.Difficulty
+                            </span>
+                        </div>
+                        
+                        <div class="card-body px-4">
+                            <h5 class="card-title fw-bold mb-3 text-truncate" title="@quiz.Title">@quiz.Title</h5>
+                            <p class="card-text text-muted small">
+                                @(quiz.Description?.Length > 100 ? quiz.Description.Substring(0, 100) + "..." : quiz.Description ?? "No description provided.")
+                            </p>
+                            
+                            <div class="d-flex flex-wrap gap-2 mt-4">
+                                <span class="badge bg-light text-dark border">
+                                    <i class="bi bi-clock"></i> @quiz.TimeLimitMinutes min
+                                </span>
+                                <span class="badge bg-light text-dark border">
+                                    <i class="bi bi-question-circle"></i> @quiz.QuestionCount Qs
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="card-footer bg-transparent border-0 pb-4 px-4">
+                            <a asp-controller="Quizzes" asp-action="Details" asp-route-quizPublicId="@quiz.PublicId" class="btn btn-outline-primary w-100 fw-semibold">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<style>
+    .quiz-card {
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    .quiz-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+    }
+    .text-truncate {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+</style>

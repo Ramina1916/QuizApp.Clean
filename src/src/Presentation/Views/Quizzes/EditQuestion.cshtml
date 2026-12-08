@@ -12,7 +12,7 @@
 
         <!-- Hidden fields for routing and model binding -->
         <input type="hidden" name="Id" value="@Model.Id" />
-        <input type="hidden" name="QuizId" value="@Model.QuizId" />
+        <input type="hidden" name="QuizPublicId" value="@Model.QuizPublicId" />
 
         <div class="question-block border p-3 mb-3">
             <h4>Update Question</h4>
@@ -118,7 +118,7 @@
 
         <div class="d-flex gap-2 mt-4">
             <button type="submit" class="btn btn-primary">Save Changes</button>
-            <a asp-action="Details" asp-route-id="@Model.QuizId" class="btn btn-secondary">Cancel</a>
+            <a asp-action="Details" asp-route-quizPublicId="@Model.QuizPublicId" class="btn btn-secondary">Cancel</a>
         </div>
     </form>
 </div>
