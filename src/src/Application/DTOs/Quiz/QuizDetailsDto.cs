@@ -4,7 +4,7 @@ namespace QuizApp.Application.DTOs.Quiz
 {
     public record QuizDetailsDto(
         // Represents the details of a quiz, including its questions and other relevant information.
-        Guid PublicId,
+        string PublicCode,
         string Title,
         string? Description,
         string Category,

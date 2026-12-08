@@ -29,21 +29,26 @@ public class QuizzesController : Controller
         return View(dtos);
     }
 
-    [HttpGet("{quizPublicId:guid}")]
-    public async Task<IActionResult> Details(Guid quizPublicId)
+    [HttpGet("{publicCode}/{slug?}")]
+    public async Task<IActionResult> Details(string publicCode, string? slug)
     {
-        var dto = await _quizService.GetQuizDetailsAsync(quizPublicId, User.GetUserId());
+        var dto = await _quizService.GetQuizDetailsAsync(publicCode, User.GetUserId());
         if (dto is null) return NotFound();
+
+        var expectedSlug = dto.Title.ToSlug();
+        if (!string.Equals(slug, expectedSlug, StringComparison.OrdinalIgnoreCase))
+        {
+            return RedirectToActionPermanent(nameof(Details), new { publicCode, slug = expectedSlug });
+        }
 
         return View(dto);
     }
 
     [HttpPost]
-    public async Task<IActionResult> Start(Guid quizPublicId)
+    public async Task<IActionResult> Start(string publicCode)
     {
-        var attemptId = await _quizAttemptService.StartAttemptAsync(quizPublicId, User.GetUserId());
+        var attemptId = await _quizAttemptService.StartAttemptAsync(publicCode, User.GetUserId());
         return RedirectToAction(nameof(Take), new { attemptId });
-
     }
 
     [HttpGet]
@@ -82,12 +87,14 @@ public class QuizzesController : Controller
     public async Task<IActionResult> Create(CreateQuizDto model)
     {
         if (!ModelState.IsValid) return View(model);
-        var newQuizId = await _quizService.CreateQuizAsync(model, User.GetUserId());
-        return RedirectToAction(nameof(Details), new { quizPublicId = newQuizId});
+
+        var newQuizCode = await _quizService.CreateQuizAsync(model, User.GetUserId());
+
+        return RedirectToAction(nameof(Details), new { publicCode = newQuizCode });
     }
 
     [HttpGet]
-    public IActionResult AddQuestion(Guid quizPublicId)
+    public IActionResult AddQuestion(string publicCode)
     {
         var model = new CreateQuestionDto(
             Text: "",
@@ -99,92 +106,86 @@ public class QuizzesController : Controller
                 new OptionSlotDto("", false)
             });
 
-        ViewBag.PublicId = quizPublicId;
-
+        ViewBag.PublicCode = publicCode;
         return View(model);
     }
 
     [HttpPost]
-    public async Task<IActionResult> AddQuestion(Guid quizPublicId, CreateQuestionDto question)
+    public async Task<IActionResult> AddQuestion(string publicCode, CreateQuestionDto question)
     {
-        ViewBag.PublicId = quizPublicId;
+        ViewBag.PublicCode = publicCode;
         if (!ModelState.IsValid) return View(question);
 
         try
         {
-            await _quizService.AddQuestionAsync(quizPublicId, User.GetUserId(), question);
-            return RedirectToAction(nameof(Details), new { quizPublicId});
+            await _quizService.AddQuestionAsync(publicCode, User.GetUserId(), question);
+            return RedirectToAction(nameof(Details), new { publicCode });
         }
-        // ✅ Catch ONLY Domain exceptions here to preserve form data
         catch (DomainException ex)
         {
             ModelState.AddModelError(string.Empty, ex.Message);
-            return View(question); // User stays on the page, data is preserved!
+            return View(question);
         }
-
     }
 
     [HttpPost]
-    public async Task<IActionResult> RemoveQuestion(int questionId, Guid quizPublicId)
+    public async Task<IActionResult> RemoveQuestion(int questionId, string publicCode)
     {
-        await _quizService.RemoveQuestionAsync(questionId, quizPublicId, User.GetUserId());
-        return RedirectToAction(nameof(Details), new { quizPublicId });
+        await _quizService.RemoveQuestionAsync(questionId, publicCode, User.GetUserId());
+        return RedirectToAction(nameof(Details), new { publicCode });
     }
 
     [HttpPost]
-    public async Task<IActionResult> RemoveQuiz(Guid quizPublicId)
+    public async Task<IActionResult> RemoveQuiz(string publicCode)
     {
-        await _quizService.RemoveQuizAsync(quizPublicId, User.GetUserId());
+        await _quizService.RemoveQuizAsync(publicCode, User.GetUserId());
         return RedirectToAction(nameof(Index));
     }
 
     [HttpPost]
-    public async Task<IActionResult> Publish(Guid quizPublicId)
+    public async Task<IActionResult> Publish(string publicCode)
     {
-        await _quizService.PublishAsync(quizPublicId, User.GetUserId());
-        return RedirectToAction(nameof(Details), new { quizPublicId });
+        await _quizService.PublishAsync(publicCode, User.GetUserId());
+        return RedirectToAction(nameof(Details), new { publicCode });
     }
 
-
     [HttpGet]
-    public async Task<IActionResult> Edit(Guid quizPublicId)
+    public async Task<IActionResult> Edit(string publicCode)
     {
-        var dto = await _quizService.GetQuizForEditAsync(quizPublicId, User.GetUserId());
+        var dto = await _quizService.GetQuizForEditAsync(publicCode, User.GetUserId());
         if (dto is null) return NotFound();
         return View(dto);
     }
 
     [HttpPost]
-    [HttpPost]
-    public async Task<IActionResult> Edit(Guid quizPublicId, EditQuizDto dto)
+    public async Task<IActionResult> Edit(string publicCode, EditQuizDto dto)
     {
         if (!ModelState.IsValid) return View(dto);
 
-        await _quizService.UpdateQuizAsync(quizPublicId, User.GetUserId(), dto);
+        await _quizService.UpdateQuizAsync(publicCode, User.GetUserId(), dto);
         TempData["SuccessMessage"] = "Quiz updated successfully.";
-        return RedirectToAction(nameof(Details), new { quizPublicId });
+        return RedirectToAction(nameof(Details), new { publicCode });
     }
 
     [HttpGet]
-    [HttpGet]
-    public async Task<IActionResult> EditQuestion(Guid quizPublicId, int id)
+    public async Task<IActionResult> EditQuestion(string publicCode, int id)
     {
-        var dto = await _quizService.GetQuestionForEditAsync(id, quizPublicId, User.GetUserId());
+        var dto = await _quizService.GetQuestionForEditAsync(id, publicCode, User.GetUserId());
         if (dto is null) return NotFound();
 
         return View(dto);
     }
 
     [HttpPost]
-    public async Task<IActionResult> EditQuestion(Guid quizPublicId, int id, EditQuestionDto dto)
+    public async Task<IActionResult> EditQuestion(string publicCode, int id, EditQuestionDto dto)
     {
         if (!ModelState.IsValid) return View(dto);
 
         try
         {
-            await _quizService.UpdateQuestionAsync(id, quizPublicId, User.GetUserId(), dto);
+            await _quizService.UpdateQuestionAsync(id, publicCode, User.GetUserId(), dto);
             TempData["SuccessMessage"] = "Question updated successfully.";
-            return RedirectToAction(nameof(Details), new { quizPublicId });
+            return RedirectToAction(nameof(Details), new { publicCode });
         }
         catch (DomainException ex)
         {

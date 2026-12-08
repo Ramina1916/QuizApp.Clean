@@ -12,7 +12,7 @@
 
         <!-- Hidden fields for routing and model binding -->
         <input type="hidden" name="Id" value="@Model.Id" />
-        <input type="hidden" name="QuizPublicId" value="@Model.QuizPublicId" />
+        <input type="hidden" name="publicCode" value="@Model.QuizPublicCode" />
 
         <div class="question-block border p-3 mb-3">
             <h4>Update Question</h4>
@@ -60,9 +60,7 @@
                     @for (int j = 0; j < Model.Options.Count; j++)
                     {
                         <div class="option-item d-flex align-items-center mb-2">
-                            <!-- Explicit Index field for robust model binding -->
                             <input type="hidden" name="Options.Index" value="@j" />
-
                             <div class="form-check me-2">
                                 <input class="form-check-input mc-correct-checkbox" type="checkbox"
                                        name="Options[@j].IsCorrect" value="true"
@@ -85,7 +83,6 @@
                     @for (int j = 0; j < Model.Options.Count; j++)
                     {
                         <div class="option-item d-flex align-items-center mb-2">
-                            <!-- Explicit Index field -->
                             <input type="hidden" name="Options.Index" value="@j" />
                             <input type="hidden" name="Options[@j].IsCorrect" value="true" />
                             <input type="text" name="Options[@j].Text" class="form-control me-2" placeholder="Acceptable answer" value="@Model.Options[j].Text" />
@@ -118,7 +115,7 @@
 
         <div class="d-flex gap-2 mt-4">
             <button type="submit" class="btn btn-primary">Save Changes</button>
-            <a asp-action="Details" asp-route-quizPublicId="@Model.QuizPublicId" class="btn btn-secondary">Cancel</a>
+            <a asp-action="Details" asp-route-publicCode="@Model.QuizPublicCode" class="btn btn-secondary">Cancel</a>
         </div>
     </form>
 </div>
@@ -156,7 +153,6 @@
             const form = document.getElementById('questionForm');
             const questionTypeSelect = document.querySelector('.question-type-select');
 
-            // 1. Make Multiple Choice checkboxes behave like radio buttons
             document.addEventListener('change', function(e) {
                 if (e.target.classList.contains('mc-correct-checkbox') && e.target.checked) {
                     document.querySelectorAll('.mc-correct-checkbox').forEach(cb => {
@@ -165,9 +161,8 @@
                 }
             });
 
-            // 2. Toggle Visibility and Disable/Enable inputs
             const updateVisibility = () => {
-                const type = questionTypeSelect.value; // "1"=MC, "2"=TF, "3"=SA
+                const type = questionTypeSelect.value;
 
                 const toggleInputs = (sectionSelector, isEnabled) => {
                     document.querySelectorAll(`${sectionSelector} input, ${sectionSelector} select, ${sectionSelector} textarea`)
@@ -204,7 +199,6 @@
             updateVisibility();
             questionTypeSelect.addEventListener('change', updateVisibility);
 
-            // 3. Dynamic Add Option
             form.addEventListener('click', function(e) {
                 if (e.target.classList.contains('add-option-btn')) {
                     const type = e.target.getAttribute('data-type');
@@ -221,7 +215,6 @@
                 }
             });
 
-            // 4. Dynamic Remove Option
             form.addEventListener('click', function(e) {
                 if (e.target.classList.contains('remove-option')) {
                     const type = questionTypeSelect.value;
@@ -238,7 +231,6 @@
                 }
             });
 
-            // 5. Client-Side Validation on Submit
             form.addEventListener('submit', function(e) {
                 const errorDiv = document.querySelector('.alert-danger:not([role="alert"])');
                 if (errorDiv) errorDiv.classList.add('d-none');

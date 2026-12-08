@@ -9,14 +9,12 @@ public class QuizRepository : Repository<Quiz>, IQuizRepository
 {
     private readonly ApplicationDbContext _context;
 
-    public QuizRepository(ApplicationDbContext context)
-        : base(context)
+    public QuizRepository(ApplicationDbContext context) : base(context)
     {
         _context = context;
     }
 
-    public async Task<IReadOnlyList<Quiz>> GetActiveQuizzesAsync(
-        CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<Quiz>> GetActiveQuizzesAsync(CancellationToken cancellationToken = default)
     {
         return await _context.Quizzes
             .AsNoTracking()
@@ -25,100 +23,45 @@ public class QuizRepository : Repository<Quiz>, IQuizRepository
             .ToListAsync(cancellationToken);
     }
 
-    public async Task<Quiz?> GetQuizDetailsAsync(
-        Guid publicId,
-        string userId,
-        CancellationToken cancellationToken = default)
+    public async Task<Quiz?> GetQuizDetailsAsync(string publicCode, string userId, CancellationToken cancellationToken = default)
     {
         return await _context.Quizzes
             .AsNoTracking()
-            .Include(q => q.Questions)
-                .ThenInclude(q => q.Options)
-            .Where(q =>
-                q.PublicId == publicId &&
-                (q.Status == QuizStatus.Active ||
-                 q.CreatedByUserId == userId))
+            .Include(q => q.Questions).ThenInclude(q => q.Options)
+            .Where(q => q.PublicCode == publicCode &&
+                       (q.Status == QuizStatus.Active || q.CreatedByUserId == userId))
             .FirstOrDefaultAsync(cancellationToken);
     }
 
-    public async Task<Question?> GetDraftQuestionForOwnerAsync(
-    int questionId,
-    Guid quizPublicId,
-    string userId,
-    CancellationToken cancellationToken = default)
+    public async Task<Quiz?> GetQuizForOwnerAsync(string publicCode, string userId, CancellationToken cancellationToken = default)
     {
-        return await _context.Questions
-            .Include(q => q.Options)
-            .FirstOrDefaultAsync(
-                q => q.Id == questionId &&
-                     q.Quiz.PublicId == quizPublicId &&
-                     q.Quiz.CreatedByUserId == userId &&
-                     q.Quiz.Status == QuizStatus.Draft,
-                cancellationToken);
+        return await _context.Quizzes
+            .FirstOrDefaultAsync(q => q.PublicCode == publicCode && q.CreatedByUserId == userId, cancellationToken);
     }
 
-    public async Task<Quiz?> GetQuizForEditAsync(
-    Guid publicId,
-    string userId,
-    CancellationToken cancellationToken = default)
+    public async Task<Quiz?> GetDraftQuizForOwnerAsync(string publicCode, string userId, CancellationToken cancellationToken = default)
+    {
+        return await _context.Quizzes
+            .FirstOrDefaultAsync(q => q.PublicCode == publicCode &&
+                                     q.CreatedByUserId == userId &&
+                                     q.Status == QuizStatus.Draft, cancellationToken);
+    }
+
+    public async Task<Quiz?> GetQuizForEditAsync(string publicCode, string userId, CancellationToken cancellationToken = default)
     {
         return await _context.Quizzes
             .AsNoTracking()
-            .FirstOrDefaultAsync(
-                q => q.PublicId == publicId &&
-                     q.CreatedByUserId == userId &&
-                     q.Status == QuizStatus.Draft,
-                cancellationToken);
+            .FirstOrDefaultAsync(q => q.PublicCode == publicCode &&
+                                     q.CreatedByUserId == userId &&
+                                     q.Status == QuizStatus.Draft, cancellationToken);
     }
 
-    public async Task<Question?> GetQuestionForEditAsync(
-    int questionId,
-    Guid quizPublicId,
-    string userId,
-    CancellationToken cancellationToken = default)
-    {
-        return await _context.Questions
-            .AsNoTracking()
-            .Include(q => q.Options)
-            .FirstOrDefaultAsync(
-                q => q.Id == questionId &&
-                     q.Quiz.PublicId == quizPublicId &&
-                     q.Quiz.CreatedByUserId == userId &&
-                     q.Quiz.Status == QuizStatus.Draft,
-                cancellationToken);
-    }
-
-    public Task<int> GetQuestionCountAsync(
-    Guid quizPublicId,
-    CancellationToken cancellationToken = default)
-    {
-        return _context.Questions
-            .CountAsync(q => q.Quiz.PublicId == quizPublicId, cancellationToken);
-    }
-
-    public Task<Quiz?> GetQuizForOwnerAsync(
-        Guid PublicId,
-        string userId,
-        CancellationToken cancellationToken = default)
+    public Task<Quiz?> GetActiveQuizForAttemptAsync(string publicCode, CancellationToken cancellationToken = default)
     {
         return _context.Quizzes
-            .FirstOrDefaultAsync(
-                q => q.PublicId == PublicId &&
-                     q.CreatedByUserId == userId,
-                cancellationToken);
-    }
-
-    public async Task<Quiz?> GetDraftQuizForOwnerAsync(
-    Guid publicId,
-    string userId,
-    CancellationToken cancellationToken = default)
-    {
-        return await _context.Quizzes
-            .FirstOrDefaultAsync(
-                q => q.PublicId == publicId &&
-                     q.CreatedByUserId == userId &&
-                     q.Status == QuizStatus.Draft,
-                cancellationToken);
+            .AsNoTracking()
+            .Include(q => q.Questions)
+            .FirstOrDefaultAsync(q => q.PublicCode == publicCode && q.Status == QuizStatus.Active, cancellationToken);
     }
 
     public void AddQuestion(Question question)
@@ -126,14 +69,29 @@ public class QuizRepository : Repository<Quiz>, IQuizRepository
         _context.Questions.Add(question);
     }
 
-    public Task<Quiz?> GetActiveQuizForAttemptAsync(Guid publicId, CancellationToken cancellationToken = default)
+    public Task<int> GetQuestionCountAsync(string quizPublicCode, CancellationToken cancellationToken = default)
     {
-        return _context.Quizzes
+        return _context.Questions.CountAsync(q => q.Quiz.PublicCode == quizPublicCode, cancellationToken);
+    }
+
+    public async Task<Question?> GetDraftQuestionForOwnerAsync(int questionId, string quizPublicCode, string userId, CancellationToken cancellationToken = default)
+    {
+        return await _context.Questions
+            .Include(q => q.Options)
+            .FirstOrDefaultAsync(q => q.Id == questionId &&
+                                     q.Quiz.PublicCode == quizPublicCode &&
+                                     q.Quiz.CreatedByUserId == userId &&
+                                     q.Quiz.Status == QuizStatus.Draft, cancellationToken);
+    }
+
+    public async Task<Question?> GetQuestionForEditAsync(int questionId, string quizPublicCode, string userId, CancellationToken cancellationToken = default)
+    {
+        return await _context.Questions
             .AsNoTracking()
-            .Include(q => q.Questions)
-            .FirstOrDefaultAsync(
-                q => q.PublicId == publicId &&
-                     q.Status == QuizStatus.Active,
-                cancellationToken);
+            .Include(q => q.Options)
+            .FirstOrDefaultAsync(q => q.Id == questionId &&
+                                     q.Quiz.PublicCode == quizPublicCode &&
+                                     q.Quiz.CreatedByUserId == userId &&
+                                     q.Quiz.Status == QuizStatus.Draft, cancellationToken);
     }
 }

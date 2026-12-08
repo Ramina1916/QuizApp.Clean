@@ -4,7 +4,6 @@ using System.ComponentModel.DataAnnotations;
 namespace QuizApp.Application.DTOs.Quiz
 {
     public record CreateQuizDto(
-    Guid PublicId,
     string Title,
     string? Description,
     string Category,

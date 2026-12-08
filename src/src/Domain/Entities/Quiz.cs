@@ -1,5 +1,6 @@
 ﻿using QuizApp.Domain.Enums;
 using QuizApp.Domain.Exceptions;
+using QuizApp.Domain.Shared;
 namespace QuizApp.Domain.Entities
 {
     public class Quiz
@@ -11,6 +12,7 @@ namespace QuizApp.Domain.Entities
 
         // Private setter properties :
         public int Id { get; private set; }
+        public string PublicCode { get; private set; } = string.Empty;
         public string Title { get; private set; } = string.Empty;
         public string? Description { get; private set; }
         public string Category { get; private set; } = string.Empty;
@@ -47,6 +49,7 @@ namespace QuizApp.Domain.Entities
             category = category.Trim();
             Validate(title, category, timeLimitMinutes);
 
+            PublicCode = CodeGenerator.Generate();
             Title = title;
             Description = description?.Trim();
             Category = category;

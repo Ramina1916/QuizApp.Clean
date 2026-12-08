@@ -294,6 +294,10 @@ namespace QuizApp.Infrastructure.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<string>("PublicCode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
@@ -308,6 +312,9 @@ namespace QuizApp.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CreatedByUserId");
+
+                    b.HasIndex("PublicCode")
+                        .IsUnique();
 
                     b.ToTable("Quizzes", (string)null);
                 });

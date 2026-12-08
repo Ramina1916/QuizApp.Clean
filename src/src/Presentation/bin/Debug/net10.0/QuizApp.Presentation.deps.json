@@ -13,7 +13,8 @@
           "Microsoft.AspNetCore.Identity.UI": "10.0.14",
           "Microsoft.EntityFrameworkCore.Design": "10.0.14",
           "QuizApp.Application": "1.0.0",
-          "QuizApp.Infrastructure": "1.0.0"
+          "QuizApp.Infrastructure": "1.0.0",
+          "Slugify.Core": "5.2.0"
         },
         "runtime": {
           "QuizApp.Presentation.dll": {}
@@ -728,6 +729,14 @@
           }
         }
       },
+      "Slugify.Core/5.2.0": {
+        "runtime": {
+          "lib/netstandard2.0/Slugify.Core.dll": {
+            "assemblyVersion": "5.2.0.0",
+            "fileVersion": "5.2.0.0"
+          }
+        }
+      },
       "System.ClientModel/1.8.0": {
         "dependencies": {
           "System.Memory.Data": "8.0.1"
@@ -1149,6 +1158,13 @@
       "sha512": "sha512-pdgNNMai3zv51W5aq268sujXUyx7SNdE2bj1wZcWjAQrKMFZV260lbqYop1d2GM67JI1huLRwxo9ZqnfF/lC6A==",
       "path": "newtonsoft.json/13.0.4",
       "hashPath": "newtonsoft.json.13.0.4.nupkg.sha512"
+    },
+    "Slugify.Core/5.2.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-00KGhA2xX/FYnRMzGDD/BNukES4AVz63lColS59Hdd3YDEbAYbHfrRwBkLfxhan96qxAwVvLUIhamswEGBlvbg==",
+      "path": "slugify.core/5.2.0",
+      "hashPath": "slugify.core.5.2.0.nupkg.sha512"
     },
     "System.ClientModel/1.8.0": {
       "type": "package",

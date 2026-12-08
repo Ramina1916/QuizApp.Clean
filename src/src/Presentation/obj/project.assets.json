@@ -942,6 +942,15 @@
           }
         }
       },
+      "Slugify.Core/5.2.0": {
+        "type": "package",
+        "compile": {
+          "lib/netstandard2.0/Slugify.Core.dll": {}
+        },
+        "runtime": {
+          "lib/netstandard2.0/Slugify.Core.dll": {}
+        }
+      },
       "System.ClientModel/1.8.0": {
         "type": "package",
         "dependencies": {
@@ -3107,6 +3116,20 @@
         "packageIcon.png"
       ]
     },
+    "Slugify.Core/5.2.0": {
+      "sha512": "00KGhA2xX/FYnRMzGDD/BNukES4AVz63lColS59Hdd3YDEbAYbHfrRwBkLfxhan96qxAwVvLUIhamswEGBlvbg==",
+      "type": "package",
+      "path": "slugify.core/5.2.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "icon.png",
+        "lib/netstandard2.0/Slugify.Core.dll",
+        "slugify.core.5.2.0.nupkg.sha512",
+        "slugify.core.nuspec"
+      ]
+    },
     "System.ClientModel/1.8.0": {
       "sha512": "AqRzhn0v29GGGLj/Z6gKq4lGNtvPHT4nHdG5PDJh9IfVjv/nYUVmX11hwwws1vDFeIAzrvmn0dPu8IjLtu6fAw==",
       "type": "package",
@@ -3488,7 +3511,8 @@
       "Microsoft.AspNetCore.Identity.UI >= 10.0.14",
       "Microsoft.EntityFrameworkCore.Design >= 10.0.14",
       "QuizApp.Application >= 1.0.0",
-      "QuizApp.Infrastructure >= 1.0.0"
+      "QuizApp.Infrastructure >= 1.0.0",
+      "Slugify.Core >= 5.2.0"
     ]
   },
   "packageFolders": {
@@ -3568,6 +3592,10 @@
             "suppressParent": "All",
             "target": "Package",
             "version": "[10.0.14, )"
+          },
+          "Slugify.Core": {
+            "target": "Package",
+            "version": "[5.2.0, )"
           }
         },
         "imports": [

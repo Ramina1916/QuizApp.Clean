@@ -4,48 +4,17 @@ namespace QuizApp.Application.Interfaces;
 
 public interface IQuizRepository : IRepository<Quiz>
 {
-    Task<IReadOnlyList<Quiz>> GetActiveQuizzesAsync(
-        CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<Quiz>> GetActiveQuizzesAsync(CancellationToken cancellationToken = default);
 
-    Task<Quiz?> GetQuizDetailsAsync(
-        Guid publicId,
-        string userId,
-        CancellationToken cancellationToken = default);
-
-    Task<Quiz?> GetQuizForOwnerAsync(
-        Guid publicId,
-        string userId,
-        CancellationToken cancellationToken = default);
+    Task<Quiz?> GetQuizDetailsAsync(string publicCode, string userId, CancellationToken cancellationToken = default);
+    Task<Quiz?> GetQuizForOwnerAsync(string publicCode, string userId, CancellationToken cancellationToken = default);
+    Task<Quiz?> GetDraftQuizForOwnerAsync(string publicCode, string userId, CancellationToken cancellationToken = default);
+    Task<Quiz?> GetQuizForEditAsync(string publicCode, string userId, CancellationToken cancellationToken = default);
+    Task<Quiz?> GetActiveQuizForAttemptAsync(string publicCode, CancellationToken cancellationToken = default);
 
     void AddQuestion(Question question);
+    Task<int> GetQuestionCountAsync(string quizPublicCode, CancellationToken cancellationToken = default);
 
-    Task<Quiz?> GetDraftQuizForOwnerAsync(
-    Guid quizPublicId,
-    string userId,
-    CancellationToken cancellationToken = default);
-
-    Task<Question?> GetDraftQuestionForOwnerAsync(
-        int questionId,
-        Guid quizPublicId,
-        string userId,
-        CancellationToken cancellationToken = default);
-
-    Task<int> GetQuestionCountAsync(
-    Guid quizPublicId,
-    CancellationToken cancellationToken = default);
-
-    Task<Question?> GetQuestionForEditAsync(
-        int questionId,
-        Guid quizPublicId,
-        string userId,
-        CancellationToken cancellationToken = default);
-
-    Task<Quiz?> GetQuizForEditAsync(
-        Guid publicId,
-        string userId,
-        CancellationToken cancellationToken = default);
-
-    Task<Quiz?> GetActiveQuizForAttemptAsync(
-    Guid publicId,
-    CancellationToken cancellationToken = default);
+    Task<Question?> GetDraftQuestionForOwnerAsync(int questionId, string quizPublicCode, string userId, CancellationToken cancellationToken = default);
+    Task<Question?> GetQuestionForEditAsync(int questionId, string quizPublicCode, string userId, CancellationToken cancellationToken = default);
 }

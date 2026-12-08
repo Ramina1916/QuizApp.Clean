@@ -17,8 +17,8 @@
         @Html.AntiForgeryToken()
 
         <input type="hidden"
-               name="quizPublicId"
-               value="@ViewBag.PublicId" />
+               name="publicCode"
+               value="@ViewBag.PublicCode" />
 
         <div class="question-block border p-3 mb-3">
 
@@ -107,7 +107,7 @@
             <button type="submit" class="btn btn-primary">Save Question</button>
             
             <a asp-action="Details"
-               asp-route-quizPublicId="@ViewBag.PublicId"
+               asp-route-publicCode="@ViewBag.PublicCode"
                class="btn btn-secondary">
                 Cancel
             </a>

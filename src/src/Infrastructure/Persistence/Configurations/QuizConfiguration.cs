@@ -54,6 +54,9 @@ namespace QuizApp.Infrastructure.Persistence.EntityConfiguration
                 .HasForeignKey(q => q.CreatedByUserId)
                 .IsRequired()
                 .OnDelete(DeleteBehavior.Restrict);
+
+            // Define the Public Id should be unique → Become easy to find
+            builder.HasIndex(q => q.PublicCode).IsUnique();
         }
     }
 

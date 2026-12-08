@@ -8,7 +8,7 @@
 
     <a asp-controller="Quizzes"
        asp-action="Details"
-       asp-route-quizPublicId="@Model.PublicId">
+       asp-route-publicCode="@Model.PublicCode">
         ← Back to quiz details
     </a>
 
@@ -20,7 +20,7 @@
 
         <form asp-controller="Quizzes"
               asp-action="Edit"
-              asp-route-quizPublicId="@Model.PublicId"
+              asp-route-publicCode="@Model.PublicCode"
               method="post">
 
             @Html.AntiForgeryToken()
@@ -119,7 +119,7 @@
 
                 <a asp-controller="Quizzes"
                    asp-action="Details"
-                   asp-route-quizPublicId="@Model.PublicId"
+                   asp-route-publicCode="@Model.PublicCode"
                    class="btn btn-secondary">
                     Cancel
                 </a>

@@ -55,11 +55,11 @@ namespace QuizApp.Application.Services
     );
         }
 
-        public async Task<int> StartAttemptAsync(Guid quizPublicId, string userId)
+        public async Task<int> StartAttemptAsync(string quizPublicCode, string userId)
         {
-            var quiz = await _quizRepository.GetActiveQuizForAttemptAsync(quizPublicId);
+            var quiz = await _quizRepository.GetActiveQuizForAttemptAsync(quizPublicCode);
 
-            if (quiz is null) throw new EntityNotFoundException("Quiz", quizPublicId);
+            if (quiz is null) throw new EntityNotFoundException("Quiz", quizPublicCode);
 
             var startedAt = DateTime.UtcNow;
 
