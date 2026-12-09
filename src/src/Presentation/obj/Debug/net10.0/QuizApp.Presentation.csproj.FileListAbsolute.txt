@@ -304,6 +304,7 @@ E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentatio
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\QuizApp.Presentation.pdb
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\QuizApp.Presentation.genruntimeconfig.cache
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\ref\QuizApp.Presentation.dll
-E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
-E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\compressed\2k7c2gl6jq-{0}-btjldhb0do-btjldhb0do.gz
-E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\compressed\orc7q9nxpa-{0}-4imwljiove-4imwljiove.gz
+E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\bin\Debug\net10.0\Microsoft.Bcl.Cryptography.dll
+E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\compressed\2k7c2gl6jq-{0}-vnbv4awn34-vnbv4awn34.gz
+E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\compressed\orc7q9nxpa-{0}-khb2z9ifq0-khb2z9ifq0.gz

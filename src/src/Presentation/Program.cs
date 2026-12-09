@@ -1,11 +1,16 @@
 using FluentValidation.AspNetCore;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
 using QuizApp.Application.DI;
+using QuizApp.Application.Interfaces;
 using QuizApp.Infrastructure.DI;
 using QuizApp.Infrastructure.Identity;
 using QuizApp.Infrastructure.Persistence;
+using QuizApp.Infrastructure.Services;
 using QuizApp.Presentation.Extensions;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,19 +18,19 @@ builder.Services.AddControllersWithViews(options =>
 {
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
 });
-
+builder.Services.AddRazorPages();
 builder.Services.AddFluentValidationAutoValidation();
-
-// Register global exception handling
 builder.Services.AddGlobalExceptionHandling();
 
 
-// Add layer-base extension methods
+
+// Layer Registrations
 builder.Services.AddInfrastructureServices(builder.Configuration);
 builder.Services.AddApplicationServices();
+builder.Services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
 
-// Add Identity services to the container
-builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
+
+builder.Services.AddIdentityCore<ApplicationUser>(options =>
 {
     options.Password.RequiredLength = 8;
     options.Password.RequireDigit = true;
@@ -36,35 +41,34 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
     options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
     options.Lockout.MaxFailedAccessAttempts = 5;
     options.Lockout.AllowedForNewUsers = true;
-
-    // Enable this after configuring an IEmailSender and confirmation workflow.
     options.SignIn.RequireConfirmedAccount = false;
     options.User.RequireUniqueEmail = true;
-}).AddEntityFrameworkStores<ApplicationDbContext>();
+})
+.AddEntityFrameworkStores<ApplicationDbContext>()
+.AddDefaultTokenProviders()
+.AddSignInManager();
 
 builder.Services.AddScoped<IUserClaimsPrincipalFactory<ApplicationUser>, ApplicationUserClaimsPrincipalFactory>();
 
-builder.Services.ConfigureApplicationCookie(options =>
-{
-    options.Cookie.Name = "QuizApp.Auth";
-    options.ExpireTimeSpan = TimeSpan.FromHours(8);
-    options.SlidingExpiration = true;
-    options.LoginPath = "/Identity/Account/Login";
-    options.AccessDeniedPath = "/Identity/Account/AccessDenied";
-});
-
+// Add JWT Authentication
+builder.Services.AddJwtAuthentication(builder.Configuration);
 
 var app = builder.Build();
 app.UseExceptionHandler();
 app.UseStatusCodePagesWithReExecute("/Error/{0}");
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseHsts();
 }
+
+app.UseHttpsRedirection();
+app.UseStaticFiles();
 app.UseRouting();
+
 app.UseAuthentication();
 app.UseAuthorization();
-app.UseHttpsRedirection();
+
 app.MapStaticAssets();
 app.MapControllerRoute(
     name: "default",
