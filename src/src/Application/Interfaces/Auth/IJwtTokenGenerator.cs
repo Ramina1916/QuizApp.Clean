@@ -1,6 +1,6 @@
 ﻿using System.Security.Claims;
 
-namespace QuizApp.Application.Interfaces
+namespace QuizApp.Application.Interfaces.Auth
 {
 
     public interface IJwtTokenGenerator

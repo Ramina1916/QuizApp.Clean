@@ -1,16 +1,13 @@
 using FluentValidation.AspNetCore;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.IdentityModel.Tokens;
 using QuizApp.Application.DI;
-using QuizApp.Application.Interfaces;
+using QuizApp.Application.Interfaces.Auth;
 using QuizApp.Infrastructure.DI;
 using QuizApp.Infrastructure.Identity;
 using QuizApp.Infrastructure.Persistence;
 using QuizApp.Infrastructure.Services;
 using QuizApp.Presentation.Extensions;
-using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
