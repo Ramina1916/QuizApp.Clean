@@ -5,6 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using QuizApp.Application.Interfaces;
 using QuizApp.Application.Interfaces.Auth;
+using QuizApp.Infrastructure.Identity;
 using QuizApp.Infrastructure.Persistence;
 using QuizApp.Infrastructure.Persistence.Repositories;
 using QuizApp.Infrastructure.Services;
@@ -18,10 +19,29 @@ namespace QuizApp.Infrastructure.DI
         {
 
             var connectionString = configuration.GetConnectionString("DefaultConnection")
-        ?? throw new InvalidOperationException(
+            ?? throw new InvalidOperationException(
             "Connection string 'DefaultConnection' not found. " +
             "Set it via User Secrets (Development) or the environment variable " +
             "ConnectionStrings__DefaultConnection (Production).");
+
+            services.AddIdentityCore<ApplicationUser>(options =>
+            {
+                options.Password.RequiredLength = 8;
+                options.Password.RequireDigit = true;
+                options.Password.RequireLowercase = true;
+                options.Password.RequireUppercase = true;
+                options.Password.RequireNonAlphanumeric = true;
+
+                options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
+                options.Lockout.MaxFailedAccessAttempts = 5;
+                options.Lockout.AllowedForNewUsers = true;
+                options.SignIn.RequireConfirmedAccount = false;
+                options.User.RequireUniqueEmail = true;
+            })
+            .AddEntityFrameworkStores<ApplicationDbContext>()
+            .AddDefaultTokenProviders()
+            .AddSignInManager();
+
 
             services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseSqlServer(connectionString));
