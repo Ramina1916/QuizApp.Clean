@@ -32,6 +32,19 @@ public static class AuthenticationExtensions
                     {
                         context.Token = context.Request.Cookies["QuizApp.Auth"];
                         return Task.CompletedTask;
+                    },
+
+                    OnChallenge = context =>
+                    {
+                        if (context.Request.Headers.Accept.ToString().Contains("text/html"))
+                        {
+                            context.HandleResponse();
+
+                            var returnUrl = context.Request.Path + context.Request.QueryString;
+                            context.Response.Redirect($"/Account/Login?returnUrl={Uri.EscapeDataString(returnUrl)}");
+                        }
+
+                        return Task.CompletedTask;
                     }
                 };
             });

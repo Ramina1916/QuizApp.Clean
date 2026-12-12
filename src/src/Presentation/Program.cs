@@ -5,7 +5,6 @@ using QuizApp.Application.DI;
 using QuizApp.Application.Interfaces.Auth;
 using QuizApp.Infrastructure.DI;
 using QuizApp.Infrastructure.Identity;
-using QuizApp.Infrastructure.Persistence;
 using QuizApp.Infrastructure.Services;
 using QuizApp.Presentation.Extensions;
 
@@ -26,25 +25,6 @@ builder.Services.AddInfrastructureServices(builder.Configuration);
 builder.Services.AddApplicationServices();
 builder.Services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
 
-
-builder.Services.AddIdentityCore<ApplicationUser>(options =>
-{
-    options.Password.RequiredLength = 8;
-    options.Password.RequireDigit = true;
-    options.Password.RequireLowercase = true;
-    options.Password.RequireUppercase = true;
-    options.Password.RequireNonAlphanumeric = true;
-
-    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
-    options.Lockout.MaxFailedAccessAttempts = 5;
-    options.Lockout.AllowedForNewUsers = true;
-    options.SignIn.RequireConfirmedAccount = false;
-    options.User.RequireUniqueEmail = true;
-})
-.AddEntityFrameworkStores<ApplicationDbContext>()
-.AddDefaultTokenProviders()
-.AddSignInManager();
-
 builder.Services.AddScoped<IUserClaimsPrincipalFactory<ApplicationUser>, ApplicationUserClaimsPrincipalFactory>();
 
 // Add JWT Authentication
@@ -60,7 +40,6 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.UseStaticFiles();
 app.UseRouting();
 
 app.UseAuthentication();
