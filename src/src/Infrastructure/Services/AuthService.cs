@@ -70,6 +70,8 @@ namespace QuizApp.Infrastructure.Services
                 new(ClaimTypes.NameIdentifier, user.Id),
                 new(ClaimTypes.Email, user.Email ?? string.Empty),
                 new(ClaimTypes.Name, user.Name)
+
+
             };
 
             return _jwtTokenGenerator.GenerateToken(claims);
