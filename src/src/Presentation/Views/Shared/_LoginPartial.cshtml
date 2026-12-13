@@ -1,18 +1,189 @@
-﻿@using Microsoft.AspNetCore.Identity
-@using QuizApp.Infrastructure.Identity
-@inject SignInManager<ApplicationUser> SignInManager
-<ul class="navbar-nav">
-    @if (SignInManager.IsSignedIn(User))
+﻿@using System.Security.Claims
+@{
+    var signedIn = User.Identity?.IsAuthenticated == true;
+    var display = User.Identity?.Name
+              ?? User.FindFirst(ClaimTypes.Email)?.Value
+              ?? "Account";
+    var parts = display.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+    var initials = parts.Length >= 2
+        ? $"{char.ToUpperInvariant(parts[0][0])}{char.ToUpperInvariant(parts[1][0])}"
+        : (display.Length >= 2 ? display[..2].ToUpperInvariant() : display.ToUpperInvariant());
+}
+
+<style>
+    .qa-nav {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+        .qa-nav .qa-user {
+            display: inline-flex;
+            align-items: center;
+            gap: .55rem;
+            padding: .28rem .7rem .28rem .3rem;
+            border-radius: 99px;
+            background: #f1ecfe;
+            border: 1px solid #ddd6fe;
+            transition: border-color .18s ease, box-shadow .18s ease;
+        }
+
+            .qa-nav .qa-user:hover {
+                border-color: #8b5cf6;
+                box-shadow: 0 0 0 3px rgba(139,92,246,.16);
+            }
+
+        .qa-nav .qa-avatar {
+            width: 30px;
+            height: 30px;
+            flex: none;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: .74rem;
+            font-weight: 800;
+            letter-spacing: .02em;
+            color: #fff;
+            background: linear-gradient(135deg, #6d28d9, #a21caf 62%, #155e75);
+            box-shadow: 0 2px 6px rgba(109,40,217,.34);
+        }
+
+        .qa-nav .qa-name {
+            font-size: .87rem;
+            font-weight: 700;
+            color: #3a3050;
+            max-width: 15ch;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .qa-nav .qa-out {
+            display: inline-flex;
+            align-items: center;
+            gap: .38rem;
+            border: 1px solid #e6dfd2;
+            background: #fff;
+            color: #6c6383;
+            font-size: .84rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: .4rem .78rem;
+            border-radius: 99px;
+            line-height: 1;
+            transition: color .18s ease, border-color .18s ease, background-color .18s ease, transform .16s ease;
+        }
+
+            .qa-nav .qa-out:hover {
+                color: #9f1239;
+                border-color: #ffc2cd;
+                background: #ffe4e9;
+                transform: translateY(-1px);
+            }
+
+            .qa-nav .qa-out:active {
+                transform: translateY(0);
+            }
+
+            .qa-nav .qa-out:focus-visible {
+                outline: none;
+                box-shadow: 0 0 0 4px rgba(139,92,246,.24);
+            }
+
+        .qa-nav .qa-in {
+            display: inline-flex;
+            align-items: center;
+            gap: .38rem;
+            font-size: .87rem;
+            font-weight: 700;
+            text-decoration: none;
+            padding: .44rem .85rem;
+            border-radius: 99px;
+            line-height: 1;
+            transition: color .18s ease, background-color .18s ease, border-color .18s ease, transform .16s ease, box-shadow .2s ease;
+        }
+
+            .qa-nav .qa-in.ghost {
+                color: #4c1d95;
+                border: 1px solid #ddd6fe;
+                background: transparent;
+            }
+
+                .qa-nav .qa-in.ghost:hover {
+                    background: #f1ecfe;
+                    border-color: #8b5cf6;
+                    transform: translateY(-1px);
+                }
+
+            .qa-nav .qa-in.solid {
+                color: #fff;
+                border: 1px solid transparent;
+                background: linear-gradient(135deg, #6d28d9, #a21caf 62%, #155e75);
+                box-shadow: 0 4px 12px rgba(109,40,217,.30);
+            }
+
+                .qa-nav .qa-in.solid:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 9px 22px rgba(109,40,217,.38);
+                }
+
+            .qa-nav .qa-in:focus-visible {
+                outline: none;
+                box-shadow: 0 0 0 4px rgba(139,92,246,.24);
+            }
+
+    @@media (max-width: 575px) {
+        .qa-nav .qa-name {
+            display: none;
+        }
+
+        .qa-nav .qa-user {
+            padding: .22rem;
+        }
+
+        .qa-nav .qa-out span {
+            display: none;
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .qa-nav * {
+            transition-duration: .001ms !important;
+        }
+    }
+</style>
+
+<ul class="navbar-nav qa-nav">
+    @if (signedIn)
     {
-        var name = User.FindFirst(System.Security.Claims.ClaimTypes.GivenName)?.Value
-            ?? User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value
-            ?? User.Identity?.Name;
-        <li class="nav-item"><a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index">Hello @name!</a></li>
-        <li class="nav-item"><form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" method="post"><button type="submit" class="nav-link btn btn-link">Logout</button></form></li>
+        <li class="nav-item">
+            <span class="qa-user" title="@display">
+                <span class="qa-avatar" aria-hidden="true">@initials</span>
+                <span class="qa-name">@display</span>
+            </span>
+        </li>
+        <li class="nav-item">
+            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                <button type="submit" class="qa-out" aria-label="Sign out">
+                    <i class="bi bi-box-arrow-right" aria-hidden="true"></i><span>Logout</span>
+                </button>
+            </form>
+        </li>
     }
     else
     {
-        <li class="nav-item"><a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Register">Register</a></li>
-        <li class="nav-item"><a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Login">Login</a></li>
+        <li class="nav-item">
+            <a class="qa-in ghost" asp-controller="Account" asp-action="Login">
+                <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Login
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="qa-in solid" asp-controller="Account" asp-action="Register">
+                <i class="bi bi-person-plus" aria-hidden="true"></i> Register
+            </a>
+        </li>
     }
 </ul>

@@ -308,4 +308,7 @@ E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentatio
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\bin\Debug\net10.0\Microsoft.Bcl.Cryptography.dll
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\compressed\2k7c2gl6jq-{0}-vnbv4awn34-vnbv4awn34.gz
 E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\compressed\orc7q9nxpa-{0}-khb2z9ifq0-khb2z9ifq0.gz
-E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
+E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\compressed\byjzltc963-{0}-fmp2hr2pn3-fmp2hr2pn3.gz
+E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\compressed\svveqaszb4-{0}-3s887tt3nx-3s887tt3nx.gz
+E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\compressed\gkgjqgo9bo-{0}-k0kxlpfd0s-k0kxlpfd0s.gz
+E:\Programming\BackEnd\C# practice\C# exercise\QuizApp.Clean\src\src\Presentation\obj\Debug\net10.0\compressed\9a440sgqfu-{0}-65gncc08xi-65gncc08xi.gz
