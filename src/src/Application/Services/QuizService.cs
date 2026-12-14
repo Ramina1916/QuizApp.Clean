@@ -136,7 +136,7 @@ namespace QuizApp.Application.Services
             return new EditQuestionDto
             (
                 Id: question.Id,
-                QuizPublicCode: question.Quiz.PublicCode,
+                QuizPublicCode: quizPublicCode,
                 Text: question.Text,
                 QuestionType: question.QuestionType,
                 Points: question.Points,

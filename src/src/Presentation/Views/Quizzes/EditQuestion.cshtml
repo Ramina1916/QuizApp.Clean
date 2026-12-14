@@ -12,7 +12,7 @@
 
         <!-- Hidden fields for routing and model binding -->
         <input type="hidden" name="Id" value="@Model.Id" />
-        <input type="hidden" name="publicCode" value="@Model.QuizPublicCode" />
+        <input type="hidden" name="QuizPublicCode" value="@Model.QuizPublicCode" />
 
         <div class="question-block border p-3 mb-3">
             <h4>Update Question</h4>
@@ -40,17 +40,18 @@
                 <textarea name="Text" class="form-control" rows="3">@Model.Text</textarea>
             </div>
 
-            <div class="row mb-3">
-                <div class="col-md-6">
-                    <label class="form-label">Type</label>
-                    <select name="QuestionType" class="form-select question-type-select"
-                            asp-items="Html.GetEnumSelectList<QuizApp.Domain.Enums.QuestionType>()">
-                    </select>
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label">Points</label>
-                    <input name="Points" type="number" class="form-control" value="@Model.Points" />
-                </div>
+            <!-- 1. Question Type -->
+            <div class="col-md-6">
+                <label class="form-label">Type</label>
+                <select asp-for="QuestionType" class="form-select question-type-select"
+                        asp-items="Html.GetEnumSelectList<QuizApp.Domain.Enums.QuestionType>()">
+                </select>
+            </div>
+
+            <!-- 2. Points -->
+            <div class="col-md-6">
+                <label class="form-label">Points</label>
+                <input asp-for="Points" type="number" class="form-control" />
             </div>
 
             <!-- 2. MULTIPLE CHOICE OPTIONS -->

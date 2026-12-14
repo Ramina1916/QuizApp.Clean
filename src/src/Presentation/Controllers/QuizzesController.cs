@@ -10,6 +10,7 @@ using QuizApp.Presentation.Extensions;
 namespace QuizApp.Presentation.Controllers;
 
 [Authorize]
+
 public class QuizzesController : Controller
 {
     private readonly IQuizService _quizService;
@@ -29,7 +30,7 @@ public class QuizzesController : Controller
         return View(dtos);
     }
 
-    [HttpGet("{publicCode}/{slug?}")]
+    [HttpGet("quiz/{publicCode}/{slug?}")]
     public async Task<IActionResult> Details(string publicCode, string? slug)
     {
         var dto = await _quizService.GetQuizDetailsAsync(publicCode, User.GetUserId());
@@ -167,7 +168,7 @@ public class QuizzesController : Controller
         return RedirectToAction(nameof(Details), new { publicCode });
     }
 
-    [HttpGet]
+    [HttpGet("quiz/{publicCode}/Edit/{id}")]
     public async Task<IActionResult> EditQuestion(string publicCode, int id)
     {
         var dto = await _quizService.GetQuestionForEditAsync(id, publicCode, User.GetUserId());
@@ -176,7 +177,7 @@ public class QuizzesController : Controller
         return View(dto);
     }
 
-    [HttpPost]
+    [HttpPost("quiz/{publicCode}/Edit/{id}")]
     public async Task<IActionResult> EditQuestion(string publicCode, int id, EditQuestionDto dto)
     {
         if (!ModelState.IsValid) return View(dto);

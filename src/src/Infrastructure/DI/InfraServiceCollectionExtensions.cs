@@ -2,14 +2,12 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Options;
 using QuizApp.Application.Interfaces;
 using QuizApp.Application.Interfaces.Auth;
 using QuizApp.Infrastructure.Identity;
 using QuizApp.Infrastructure.Persistence;
 using QuizApp.Infrastructure.Persistence.Repositories;
 using QuizApp.Infrastructure.Services;
-using System.Net;
 
 namespace QuizApp.Infrastructure.DI
 {

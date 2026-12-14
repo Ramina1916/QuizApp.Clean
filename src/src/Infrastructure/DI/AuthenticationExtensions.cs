@@ -24,6 +24,7 @@ public static class AuthenticationExtensions
                     IssuerSigningKey = new SymmetricSecurityKey(
                         Encoding.UTF8.GetBytes(configuration["JwtSettings:Secret"]!))
                 };
+                options.IncludeErrorDetails = true;
 
                 // Read the JWT from the Cookie instead of the Authorization header
                 options.Events = new JwtBearerEvents
@@ -35,11 +36,10 @@ public static class AuthenticationExtensions
                     },
 
                     OnChallenge = context =>
-                    {
+                    { 
                         if (context.Request.Headers.Accept.ToString().Contains("text/html"))
                         {
                             context.HandleResponse();
-
                             var returnUrl = context.Request.Path + context.Request.QueryString;
                             context.Response.Redirect($"/Account/Login?returnUrl={Uri.EscapeDataString(returnUrl)}");
                         }
