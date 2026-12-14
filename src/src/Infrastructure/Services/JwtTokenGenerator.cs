@@ -21,9 +21,22 @@ public class JwtTokenGenerator : IJwtTokenGenerator
         var secret = _configuration["JwtSettings:Secret"];
         var issuer = _configuration["JwtSettings:Issuer"];
         var audience = _configuration["JwtSettings:Audience"];
-        var expirationMinutes = int.Parse(_configuration["JwtSettings:ExpirationInMinutes"] ?? "480");
+        var expirationString = _configuration["JwtSettings:ExpirationInMinutes"];
 
-        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secret!));
+        // Validate JWT Configuration values
+        if (string.IsNullOrWhiteSpace(secret))
+            throw new InvalidOperationException("Configuration error: 'JwtSettings:Secret' is missing.");
+        if (string.IsNullOrWhiteSpace(issuer))
+            throw new InvalidOperationException("Configuration error: 'JwtSettings:Issuer' is missing.");
+        if (string.IsNullOrWhiteSpace(audience))
+            throw new InvalidOperationException("Configuration error: 'JwtSettings:Audience' is missing.");
+
+        if (!int.TryParse(expirationString, out int expirationMinutes) || expirationMinutes <= 0)
+        {
+            throw new InvalidOperationException("Configuration error: 'JwtSettings:ExpirationInMinutes' is missing, invalid, or zero.");
+        }
+
+        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secret));
         var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
         var token = new JwtSecurityToken(
