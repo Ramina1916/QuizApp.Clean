@@ -35,9 +35,6 @@ public static class AuthenticationExtensions
                     ValidAudience = audience,   
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secret)) 
                 };
-                options.IncludeErrorDetails = true;
-
-
                 
                 options.Events = new JwtBearerEvents
                 {
