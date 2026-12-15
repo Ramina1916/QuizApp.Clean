@@ -56,6 +56,8 @@ public class QuizzesController : Controller
     public async Task<IActionResult> Take(int attemptId)
     {
         var dto = await _quizAttemptService.GetTakeQuizAsync(attemptId, User.GetUserId());
+        if (dto is null) return NotFound();
+
         return View(dto);
     }
 

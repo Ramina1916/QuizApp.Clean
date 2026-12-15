@@ -131,8 +131,8 @@
         </div>
     }
 
-    <!-- Take Quiz Button (Visible to everyone if published, or owner if draft) -->
-    @if (Model.Status == QuizApp.Domain.Enums.QuizStatus.Active || Model.IsOwner)
+    <!-- Take Quiz Button (Visible to everyone if published) -->
+    @if (Model.Status == QuizApp.Domain.Enums.QuizStatus.Active)
     {
         <div class="mt-4 text-center">
             <form asp-controller="Quizzes" asp-action="Start" asp-route-publicCode="@Model.PublicCode" method="post">
