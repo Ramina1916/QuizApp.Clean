@@ -74,7 +74,8 @@ namespace QuizApp.Domain.Entities
             if (IsCompleted)
                 throw new AttemptAlreadyCompletedException();
 
-            if (DateTime.UtcNow > ExpiresAt)
+            var now = DateTime.UtcNow;
+            if (now >= ExpiresAt)
                 throw new AttemptExpiredException();
 
             if (score < 0 || score > MaxScore)

@@ -13,7 +13,7 @@ public interface IQuizRepository : IRepository<Quiz>
     Task<Quiz?> GetActiveQuizForAttemptAsync(string publicCode, CancellationToken cancellationToken = default);
 
     void AddQuestion(Question question);
-    Task<int> GetQuestionCountAsync(string quizPublicCode, CancellationToken cancellationToken = default);
+    Task<int> GetNextQuestionDisplayOrderAsync(string quizPublicCode, CancellationToken cancellationToken = default);
 
     Task<Question?> GetDraftQuestionForOwnerAsync(int questionId, string quizPublicCode, string userId, CancellationToken cancellationToken = default);
     Task<Question?> GetQuestionForEditAsync(int questionId, string quizPublicCode, string userId, CancellationToken cancellationToken = default);

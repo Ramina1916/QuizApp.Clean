@@ -65,7 +65,7 @@ namespace QuizApp.Application.Services
             var validOptions = (newQuestion.Options ?? new List<OptionSlotDto>())
                 .Where(o => o != null && !string.IsNullOrWhiteSpace(o.Text)).ToList();
 
-            var order = await _quizRepository.GetQuestionCountAsync(quizPublicCode);
+            var order = await _quizRepository.GetNextQuestionDisplayOrderAsync(quizPublicCode);
 
             var questionEntity = new Question(
                 quiz.Id, newQuestion.Text.Trim(), newQuestion.QuestionType, order, newQuestion.Points
@@ -154,7 +154,7 @@ namespace QuizApp.Application.Services
             question.ClearOptions();
             question.UpdateDetails(dto.Text, dto.Points, dto.QuestionType);
 
-            foreach (var slot in dto.Options.Where(o => !string.IsNullOrWhiteSpace(o.Text)))
+            foreach (var slot in (dto.Options ?? new List<OptionSlotDto>()).Where(o => o is not null && !string.IsNullOrWhiteSpace(o.Text)))
                 question.AddOption(slot.Text, slot.IsCorrect);
 
             await _unitOfWork.SaveChangesAsync();

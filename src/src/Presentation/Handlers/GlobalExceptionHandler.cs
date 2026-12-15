@@ -10,8 +10,16 @@ public sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logge
     public async ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
     {
         // Structured Logging
-        logger.LogError(exception, "Exception occurred: {ExceptionType} - {Message}",
-            exception.GetType().Name, exception.Message);
+        if (IsExpectedException(exception))
+        {
+            logger.LogWarning(exception, "Expected exception occurred: {ExceptionType} - {Message}",
+                exception.GetType().Name, exception.Message);
+        }
+        else
+        {
+            logger.LogError(exception, "Unexpected exception occurred: {ExceptionType} - {Message}",
+                exception.GetType().Name, exception.Message);
+        }
 
         // Map Exception to HTTP Status Code
         var statusCode = GetStatusCode(exception);
@@ -27,14 +35,21 @@ public sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logge
             // Generic fallback based on the status code we already calculated
             _ => statusCode switch
             {
-                400 => $"/Error/400?message={Uri.EscapeDataString(exception.Message)}",
-                409 => $"/Error/409?message={Uri.EscapeDataString(exception.Message)}",
+                400 => "/Error/400",
+                409 => "/Error/409",
                 _ => "/Error/500"
             }
         };
 
         httpContext.Response.Redirect(redirectUrl);
         return true;
+    }
+
+    private static bool IsExpectedException(Exception exception)
+    {
+        return exception is ArgumentException
+            or BaseApplicationException
+            or DomainException;
     }
 
     private static int GetStatusCode(Exception exception)

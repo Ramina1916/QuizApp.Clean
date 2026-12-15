@@ -24,28 +24,31 @@ namespace QuizApp.Application.Validators
             RuleFor(x => x.Options)
                 .NotNull().WithMessage("Options cannot be null.");
 
+            RuleForEach(x => x.Options)
+                .NotNull().WithMessage("Options cannot contain null entries.");
+
             // Multiple Choice Validation
             RuleFor(x => x.Options)
-                .Must(options => options != null && options.Count(o => !string.IsNullOrWhiteSpace(o.Text)) >= 2)
+                .Must(options => options != null && options.Count(o => o is not null && !string.IsNullOrWhiteSpace(o.Text)) >= 2)
                 .When(x => x.QuestionType == QuestionType.MultipleChoice)
                 .WithMessage("Multiple Choice requires at least two valid options.");
 
             RuleFor(x => x.Options)
-                .Must(options => options != null && options.Count(o => o.IsCorrect) == 1)
+                .Must(options => options != null && options.Count(o => o is not null && o.IsCorrect) == 1)
                 .When(x => x.QuestionType == QuestionType.MultipleChoice)
                 .WithMessage("Multiple Choice must have exactly ONE correct answer.");
 
 
             // Short Answer Validation
             RuleFor(x => x.Options)
-                .Must(options => options != null && options.Any(o => !string.IsNullOrWhiteSpace(o.Text)))
+                .Must(options => options != null && options.Any(o => o is not null && !string.IsNullOrWhiteSpace(o.Text)))
                 .When(x => x.QuestionType == QuestionType.ShortAnswer)
                 .WithMessage("Short Answer requires at least one acceptable answer.");
 
 
             // True/False Validation
             RuleFor(x => x.Options)
-                .Must(options => options != null && options.Count(o => o.IsCorrect) == 1)
+                .Must(options => options != null && options.Count(o => o is not null && o.IsCorrect) == 1)
                 .When(x => x.QuestionType == QuestionType.TrueFalse)
                 .WithMessage("True/False must have exactly one correct answer.");
         }

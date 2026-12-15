@@ -69,9 +69,14 @@ public class QuizRepository : Repository<Quiz>, IQuizRepository
         _context.Questions.Add(question);
     }
 
-    public Task<int> GetQuestionCountAsync(string quizPublicCode, CancellationToken cancellationToken = default)
+    public async Task<int> GetNextQuestionDisplayOrderAsync(string quizPublicCode, CancellationToken cancellationToken = default)
     {
-        return _context.Questions.CountAsync(q => q.Quiz.PublicCode == quizPublicCode, cancellationToken);
+        var maxDisplayOrder = await _context.Questions
+            .Where(q => q.Quiz.PublicCode == quizPublicCode)
+            .Select(q => (int?)q.DisplayOrder)
+            .MaxAsync(cancellationToken);
+
+        return (maxDisplayOrder ?? -1) + 1;
     }
 
     public async Task<Question?> GetDraftQuestionForOwnerAsync(int questionId, string quizPublicCode, string userId, CancellationToken cancellationToken = default)

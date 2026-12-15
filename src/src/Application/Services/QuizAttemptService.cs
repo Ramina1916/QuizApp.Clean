@@ -30,9 +30,10 @@ namespace QuizApp.Application.Services
             if (attempt is null)
                 return null;
 
-            if (DateTime.UtcNow >= attempt.ExpiresAt)
+            var now = DateTime.UtcNow;
+            if (now >= attempt.ExpiresAt)
             {
-                attempt.Expire(DateTime.UtcNow);
+                attempt.Expire(now);
                 await _unitOfWork.SaveChangesAsync();
                 throw new AttemptExpiredException();
             }
@@ -79,6 +80,8 @@ namespace QuizApp.Application.Services
 
         public async Task<int> SubmitAsync(int attemptId, string userId, List<SubmittedAnswerDto> answers)
         {
+            answers ??= new List<SubmittedAnswerDto>();
+
             var attempt = await _quizAttemptRepository.GetForSubmissionAsync(attemptId, userId);
 
             if (attempt is null)
@@ -87,9 +90,10 @@ namespace QuizApp.Application.Services
             if (attempt.CompletedAt is not null)
                 return attempt.Id;
 
-            if (DateTime.UtcNow >= attempt.ExpiresAt)
+            var now = DateTime.UtcNow;
+            if (now >= attempt.ExpiresAt)
             {
-                attempt.Expire(DateTime.UtcNow);
+                attempt.Expire(now);
                 await _unitOfWork.SaveChangesAsync();
                 throw new AttemptExpiredException();
             }
