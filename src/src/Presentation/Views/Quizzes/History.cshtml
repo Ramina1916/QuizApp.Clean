@@ -111,7 +111,9 @@
                                         @a.CompletedAt?.ToString("MMM dd, yyyy • hh:mm tt")
                                     </td>
                                     <td class="text-end pe-4">
-                                        <a asp-action="Results" asp-route-id="@a.AttemptId"
+                                        <a asp-action="Results"
+                                           asp-route-publicCode="@a.QuizPublicCode"
+                                           asp-route-attemptCode="@a.AttemptCode"
                                            class="btn btn-sm btn-outline-primary">
                                             View Result
                                         </a>

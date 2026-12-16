@@ -2,8 +2,8 @@
 {
     // represents the data required to take a quiz, including the quiz ID, title, time limit, and the list of submitted answers
     public record TakeQuizDto(
-         int AttemptId,
-         int QuizId,
+         string AttemptCode,
+         string QuizPublicCode,
          string Title,
          int TimeLimitMinutes,
          DateTime ExpiresAt,

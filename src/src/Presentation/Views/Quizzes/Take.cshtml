@@ -19,9 +19,11 @@
 </div>
 
 <div class="container py-5">
-    <form asp-action="Submit" method="post" id="quizForm">
-        <input type="hidden" name="AttemptId" value="@Model.AttemptId" />
-        <input type="hidden" name="QuizId" value="@Model.QuizId" />
+    <form asp-action="Submit"
+          asp-route-publicCode="@Model.QuizPublicCode"
+          asp-route-attemptCode="@Model.AttemptCode"
+          method="post"
+          id="quizForm">
 
         @for (var i = 0; i < Model.Questions.Count; i++)
         {

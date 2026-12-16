@@ -18,32 +18,32 @@ namespace QuizApp.Infrastructure.Persistence.Repositories
             _context = context;
         }
 
-        public async Task<QuizAttempt?> GetForTakingAsync(int attemptId, string userId, CancellationToken cancellationToken = default)
+        public async Task<QuizAttempt?> GetForTakingAsync(string attemptPublicCode, string userId, CancellationToken cancellationToken = default)
         {
             return await _context.QuizAttempts
              .Include(a => a.Quiz)
              .ThenInclude(q => q.Questions)
              .ThenInclude(q => q.Options)
-             .FirstOrDefaultAsync(a => a.Id == attemptId && a.UserId == userId, cancellationToken);
+             .FirstOrDefaultAsync(a => a.PublicCode == attemptPublicCode && a.UserId == userId, cancellationToken);
         }
 
-        public async Task<QuizAttempt?> GetForSubmissionAsync(int attemptId, string userId, CancellationToken cancellationToken = default)
+        public async Task<QuizAttempt?> GetForSubmissionAsync(string attemptPublicCode, string userId, CancellationToken cancellationToken = default)
         {
             return await _context.QuizAttempts
             .Include(a => a.Quiz)
             .ThenInclude(q => q.Questions)
             .ThenInclude(q => q.Options)
-            .FirstOrDefaultAsync(a => a.Id == attemptId && a.UserId == userId, cancellationToken);
+            .FirstOrDefaultAsync(a => a.PublicCode == attemptPublicCode && a.UserId == userId, cancellationToken);
         }
 
-        public async Task<QuizAttempt?> GetCompletedAsync(int attemptId, string userId, CancellationToken cancellationToken = default)
+        public async Task<QuizAttempt?> GetCompletedAsync(string attemptPublicCode, string userId, CancellationToken cancellationToken = default)
         {
             return await _context.QuizAttempts
              .AsNoTracking()
              .Include(a => a.Quiz)
              .Include(a => a.Answers)
              .FirstOrDefaultAsync(
-                 a => a.Id == attemptId &&
+                 a => a.PublicCode == attemptPublicCode &&
                       a.UserId == userId &&
                       a.CompletedAt != null,
                  cancellationToken);

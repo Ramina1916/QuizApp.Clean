@@ -7,8 +7,9 @@ namespace QuizApp.Application.DTOs.Attempt
 {
 
     public record QuizResultDto(
-    // represents the result of a quiz attempt, including the attempt ID, quiz title, score, maximum score, and completion date.
-     int AttemptId,
+     // represents the result of a quiz attempt, including the attempt code, quiz title, score, maximum score, and completion date.
+     string AttemptCode,
+     string QuizPublicCode,
      string QuizTitle,
      int Score,
      int MaxScore,

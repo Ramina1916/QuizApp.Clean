@@ -5,17 +5,17 @@ namespace QuizApp.Application.Interfaces;
 public interface IQuizAttemptRepository : IRepository<QuizAttempt>
 {
     Task<QuizAttempt?> GetForTakingAsync(
-        int attemptId,
+        string attemptPublicCode,
         string userId,
         CancellationToken cancellationToken = default);
 
     Task<QuizAttempt?> GetForSubmissionAsync(
-        int attemptId,
+        string attemptPublicCode,
         string userId,
         CancellationToken cancellationToken = default);
 
     Task<QuizAttempt?> GetCompletedAsync(
-        int attemptId,
+        string attemptPublicCode,
         string userId,
         CancellationToken cancellationToken = default);
 

@@ -23,9 +23,9 @@ namespace QuizApp.Application.Services
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<TakeQuizDto?> GetTakeQuizAsync(int attemptId, string userId)
+        public async Task<TakeQuizDto?> GetTakeQuizAsync(string attemptPublicCode, string userId)
         {
-            var attempt = await _quizAttemptRepository.GetForTakingAsync(attemptId, userId);
+            var attempt = await _quizAttemptRepository.GetForTakingAsync(attemptPublicCode, userId);
 
             if (attempt is null)
                 return null;
@@ -39,8 +39,8 @@ namespace QuizApp.Application.Services
             }
 
             return new TakeQuizDto(
-                AttemptId: attempt.Id,
-                QuizId: attempt.QuizId,
+                AttemptCode: attempt.PublicCode,
+                QuizPublicCode: attempt.Quiz.PublicCode,
                 Title: attempt.Quiz.Title,
                 ExpiresAt: attempt.ExpiresAt,
                 TimeLimitMinutes: attempt.Quiz.TimeLimitMinutes,
@@ -56,7 +56,7 @@ namespace QuizApp.Application.Services
     );
         }
 
-        public async Task<int> StartAttemptAsync(string quizPublicCode, string userId)
+        public async Task<string> StartAttemptAsync(string quizPublicCode, string userId)
         {
             var quiz = await _quizRepository.GetActiveQuizForAttemptAsync(quizPublicCode);
 
@@ -75,20 +75,20 @@ namespace QuizApp.Application.Services
 
             _quizAttemptRepository.Add(attempt);
             await _unitOfWork.SaveChangesAsync();
-            return attempt.Id;
+            return attempt.PublicCode;
         }
 
-        public async Task<int> SubmitAsync(int attemptId, string userId, List<SubmittedAnswerDto> answers)
+        public async Task<string> SubmitAsync(string attemptPublicCode, string userId, List<SubmittedAnswerDto> answers)
         {
             answers ??= new List<SubmittedAnswerDto>();
 
-            var attempt = await _quizAttemptRepository.GetForSubmissionAsync(attemptId, userId);
+            var attempt = await _quizAttemptRepository.GetForSubmissionAsync(attemptPublicCode, userId);
 
             if (attempt is null)
-                throw new EntityNotFoundException("Attempt", attemptId);
+                throw new EntityNotFoundException("Attempt", attemptPublicCode);
 
             if (attempt.CompletedAt is not null)
-                return attempt.Id;
+                return attempt.PublicCode;
 
             var now = DateTime.UtcNow;
             if (now >= attempt.ExpiresAt)
@@ -135,19 +135,20 @@ namespace QuizApp.Application.Services
 
 
             await _unitOfWork.SaveChangesAsync();
-            return attempt.Id;
+            return attempt.PublicCode;
         }
 
-        public async Task<QuizResultDto?> GetResultAsync(int attemptId, string userId)
+        public async Task<QuizResultDto?> GetResultAsync(string attemptPublicCode, string userId)
         {
             var attempt = await _quizAttemptRepository
-             .GetCompletedAsync(attemptId, userId);
+             .GetCompletedAsync(attemptPublicCode, userId);
 
             if (attempt is null)
                 return null;
 
             return new QuizResultDto(
-                    AttemptId: attempt.Id,
+                    AttemptCode: attempt.PublicCode,
+                    QuizPublicCode: attempt.Quiz.PublicCode,
                     QuizTitle: attempt.Quiz.Title,
                     Score: attempt.Score,
                     MaxScore: attempt.MaxScore,
@@ -169,7 +170,8 @@ namespace QuizApp.Application.Services
             var quizAttempt = await _quizAttemptRepository.GetHistoryAsync(userId);
             return quizAttempt
                 .Select(a => new AttemptSummaryDto(
-                    AttemptId: a.Id,
+                    AttemptCode: a.PublicCode,
+                    QuizPublicCode: a.Quiz.PublicCode,
                     QuizTitle: a.Quiz.Title,
                     Score: a.Score,
                     MaxScore: a.MaxScore,

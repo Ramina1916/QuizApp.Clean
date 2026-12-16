@@ -48,30 +48,30 @@ public class QuizzesController : Controller
     [HttpPost]
     public async Task<IActionResult> Start(string publicCode)
     {
-        var attemptId = await _quizAttemptService.StartAttemptAsync(publicCode, User.GetUserId());
-        return RedirectToAction(nameof(Take), new { attemptId });
+        var attemptCode = await _quizAttemptService.StartAttemptAsync(publicCode, User.GetUserId());
+        return RedirectToAction(nameof(Take), new { publicCode, attemptCode });
     }
 
-    [HttpGet]
-    public async Task<IActionResult> Take(int attemptId)
+    [HttpGet("quiz/{publicCode}/take/{attemptCode}")]
+    public async Task<IActionResult> Take(string publicCode, string attemptCode)
     {
-        var dto = await _quizAttemptService.GetTakeQuizAsync(attemptId, User.GetUserId());
+        var dto = await _quizAttemptService.GetTakeQuizAsync(attemptCode, User.GetUserId());
         if (dto is null) return NotFound();
 
         return View(dto);
     }
 
-    [HttpPost]
-    public async Task<IActionResult> Submit(SubmitQuizDto model)
+    [HttpPost("quiz/{publicCode}/take/{attemptCode}")]
+    public async Task<IActionResult> Submit(string publicCode, string attemptCode, SubmitQuizDto model)
     {
-        var attemptId = await _quizAttemptService.SubmitAsync(model.AttemptId, User.GetUserId(), model.Submissions);
-        return RedirectToAction(nameof(Results), new { id = attemptId });
+        var submittedAttemptCode = await _quizAttemptService.SubmitAsync(attemptCode, User.GetUserId(), model.Submissions);
+        return RedirectToAction(nameof(Results), new { publicCode, attemptCode = submittedAttemptCode });
     }
 
-    [HttpGet]
-    public async Task<IActionResult> Results(int id)
+    [HttpGet("quiz/{publicCode}/results/{attemptCode}")]
+    public async Task<IActionResult> Results(string publicCode, string attemptCode)
     {
-        var dto = await _quizAttemptService.GetResultAsync(id, User.GetUserId());
+        var dto = await _quizAttemptService.GetResultAsync(attemptCode, User.GetUserId());
         if (dto is null) return NotFound();
         return View(dto);
     }
