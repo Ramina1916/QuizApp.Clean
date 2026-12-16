@@ -36,6 +36,14 @@ namespace QuizApp.Infrastructure.Persistence.Configurations
                 .HasForeignKey(aa => aa.AttemptId)
                 .OnDelete(DeleteBehavior.Cascade);
 
+
+            builder.Property(a => a.PublicCode)
+            .HasMaxLength(8)
+            .IsRequired();
+
+            builder.HasIndex(a => a.PublicCode)
+                .IsUnique();
+
         }
     }
 }

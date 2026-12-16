@@ -57,6 +57,13 @@ namespace QuizApp.Infrastructure.Persistence.EntityConfiguration
 
             // Define the Public Id should be unique → Become easy to find
             builder.HasIndex(q => q.PublicCode).IsUnique();
+
+            builder.Property(a => a.PublicCode)
+            .HasMaxLength(8)
+            .IsRequired();
+
+            builder.HasIndex(a => a.PublicCode)
+                .IsUnique();
         }
     }
 
