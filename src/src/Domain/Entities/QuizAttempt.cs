@@ -1,4 +1,5 @@
 ﻿using QuizApp.Domain.Exceptions;
+using QuizApp.Domain.Shared;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -13,6 +14,7 @@ namespace QuizApp.Domain.Entities
 
         // Private setter properties :
         public int Id { get; private set; }
+        public string PublicCode { get; private set; } = string.Empty;
         public int QuizId { get; private set; }
         public string UserId { get; private set; } = string.Empty;
         public DateTime StartedAt { get; private set; }
@@ -44,6 +46,7 @@ namespace QuizApp.Domain.Entities
             if (maxScore < 0)
                 throw new ArgumentOutOfRangeException(nameof(maxScore));
 
+            PublicCode = CodeGenerator.Generate();
             QuizId = quizId;
             UserId = userId.Trim();
             StartedAt = startedAt;
