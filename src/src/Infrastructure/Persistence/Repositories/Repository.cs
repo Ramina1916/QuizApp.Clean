@@ -15,7 +15,12 @@ public class Repository<TEntity> : IRepository<TEntity>
         _dbSet = context.Set<TEntity>();
     }
 
-    public async Task<TEntity?> GetByIdAsync(int id,CancellationToken cancellationToken = default)
+    public IQueryable<TEntity> GetAll()
+    {
+        return _dbSet;
+    }
+
+    public async Task<TEntity?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
     {
         return await _dbSet.FindAsync(
             new object[] { id },
