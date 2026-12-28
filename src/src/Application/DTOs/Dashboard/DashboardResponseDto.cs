@@ -1,6 +1,6 @@
 ﻿namespace QuizApp.Application.DTOs.Dashboard
 {
-    public record DashboardViewModel (
+    public record DashboardResponseDto (
         DashboardStatsDto Stats,
         IEnumerable<DashboardQuizListItemDto> RecentQuizzes,
         IEnumerable<DashboardRecentAttemptDto> MyRecentAttempts,

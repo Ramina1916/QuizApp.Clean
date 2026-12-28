@@ -15,6 +15,7 @@ namespace QuizApp.Application.DI
             services.AddScoped<IQuizService, QuizService>();
             services.AddScoped<IQuizAttemptService, QuizAttemptService>();
             services.AddScoped<IQuizGradingService, QuizGradingService>();
+            services.AddScoped<IDashboardService, DashboardService>();
 
             return services;
         }

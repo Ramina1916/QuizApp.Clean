@@ -3,7 +3,7 @@
     public record DashboardRecentAttemptDto(
         string QuizTitle,
         string QuizPublicCode,
-        string TakerUserId,
+        string TakerUserName,
         int Score,
         int MaxScore,
         DateTime? CompletedAt

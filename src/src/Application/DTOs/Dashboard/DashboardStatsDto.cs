@@ -6,7 +6,6 @@
         int DraftCount,
         int ActiveCount,
         int ArchivedCount,
-        int TotalAttemptsReceived,
-        double AverageScorePercentage
+        int TotalAttemptsReceived
     );
 }

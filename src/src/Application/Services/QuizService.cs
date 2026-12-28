@@ -2,7 +2,6 @@
 using QuizApp.Application.Exceptions;
 using QuizApp.Application.Interfaces;
 using QuizApp.Domain.Entities;
-using QuizApp.Domain.Enums;
 
 namespace QuizApp.Application.Services
 {
