@@ -12,4 +12,8 @@
   <Folder Name="/src/Presentation/">
     <Project Path="src/Presentation/QuizApp.Presentation.csproj" />
   </Folder>
+  <Project Path="tests/QuizApp.Application.UnitTests/QuizApp.Application.UnitTests.csproj" Id="ccc0bbf4-b84a-4fb6-8e4c-b5f498895ec4" />
+  <Project Path="tests/QuizApp.Domain.UnitTests/QuizApp.Domain.UnitTests.csproj" Id="8725b94c-b701-4214-aeeb-328498468fb2" />
+  <Project Path="tests/QuizApp.Infrastructure.UnitTests/QuizApp.Infrastructure.UnitTests.csproj" Id="4ca58d96-dade-4444-93d9-58ad7a054017" />
+  <Project Path="tests/QuizApp.Presentation.UnitTests/QuizApp.Presentation.UnitTests.csproj" Id="1e3d2bc3-4086-404b-b4ec-7a7502c97099" />
 </Solution>
