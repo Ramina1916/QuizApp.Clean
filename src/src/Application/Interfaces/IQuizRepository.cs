@@ -11,6 +11,8 @@ public interface IQuizRepository : IRepository<Quiz>
     Task<Quiz?> GetDraftQuizForOwnerAsync(string publicCode, string userId, CancellationToken cancellationToken = default);
     Task<Quiz?> GetQuizForEditAsync(string publicCode, string userId, CancellationToken cancellationToken = default);
     Task<Quiz?> GetActiveQuizForAttemptAsync(string publicCode, CancellationToken cancellationToken = default);
+    Task<Quiz?> GetActiveQuizForOwnerAsync(string publicCode, string userId, CancellationToken cancellationToken = default);
+    Task<Quiz?> GetArchivedQuizForOwnerAsync(string publicCode, string userId, CancellationToken cancellationToken = default);
 
     void AddQuestion(Question question);
     Task<int> GetNextQuestionDisplayOrderAsync(string quizPublicCode, CancellationToken cancellationToken = default);
