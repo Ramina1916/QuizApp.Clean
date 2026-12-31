@@ -49,6 +49,7 @@ namespace QuizApp.Infrastructure.DI
             services.AddScoped<IQuizRepository, QuizRepository>();
             services.AddScoped<IQuizAttemptRepository, QuizAttemptRepository>();
             services.AddScoped<IUserService, UserService>();
+            services.AddScoped<IDashboardRepository, DashboardRepository>();
 
             // Register unit of work
             services.AddScoped<IUnitOfWork, UnitOfWork>();

@@ -29,6 +29,8 @@
             background: #f1ecfe;
             border: 1px solid #ddd6fe;
             transition: border-color .18s ease, box-shadow .18s ease;
+            text-decoration: none;
+            color: inherit;
         }
 
             .qa-nav .qa-user:hover {
@@ -160,10 +162,10 @@
     @if (signedIn)
     {
         <li class="nav-item">
-            <span class="qa-user" title="@display">
+            <a class="qa-user" title="Go to Dashboard" asp-controller="Dashboard" asp-action="Index">
                 <span class="qa-avatar" aria-hidden="true">@initials</span>
                 <span class="qa-name">@display</span>
-            </span>
+            </a>
         </li>
         <li class="nav-item">
             <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">

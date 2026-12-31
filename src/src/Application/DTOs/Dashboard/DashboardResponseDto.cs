@@ -1,9 +1,11 @@
-﻿namespace QuizApp.Application.DTOs.Dashboard
+﻿using QuizApp.Application.DTOs.Shared;
+
+namespace QuizApp.Application.DTOs.Dashboard
 {
     public record DashboardResponseDto (
         DashboardStatsDto Stats,
-        IEnumerable<DashboardQuizListItemDto> RecentQuizzes,
-        IEnumerable<DashboardRecentAttemptDto> MyRecentAttempts,
-        IEnumerable<DashboardRecentAttemptDto> RecentAttemptsOnMyQuizzes
+        PagedResult<DashboardQuizListItemDto> RecentQuizzes,
+        List<DashboardRecentAttemptDto> MyRecentAttempts,
+        List<DashboardRecentAttemptDto> RecentAttemptsOnMyQuizzes
     );
 }

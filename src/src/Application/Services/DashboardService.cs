@@ -1,4 +1,5 @@
 ﻿using QuizApp.Application.DTOs.Dashboard;
+using QuizApp.Application.DTOs.Shared;
 using QuizApp.Application.Interfaces;
 using QuizApp.Domain.Enums;
 
@@ -18,7 +19,7 @@ namespace QuizApp.Application.Services
             _userService = userService;
         }
 
-        public async Task<DashboardResponseDto> GetDashboardAsync(string userId, CancellationToken ct = default)
+        public async Task<DashboardResponseDto> GetDashboardAsync(string userId, PaginationRequest request,CancellationToken ct = default)
         {
             // statistics
             var stats = new DashboardStatsDto(
@@ -31,7 +32,7 @@ namespace QuizApp.Application.Services
 
 
             // Quizzes : Display 5 quizzes for the dashboard view, with pagination support for future expansion.
-            var ownedQuizzes = await _dashboardRepository.GetQuizzesPagedAsync(userId, pageNumber: 1, pageSize: 5);
+            var ownedQuizzes = await _dashboardRepository.GetQuizzesPagedAsync(userId, request);
 
             // Fetch => Raw Attempts
 

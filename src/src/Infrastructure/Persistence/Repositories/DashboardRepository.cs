@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using QuizApp.Application.DTOs.Dashboard;
+using QuizApp.Application.DTOs.Shared;
 using QuizApp.Application.Interfaces;
 using QuizApp.Domain.Enums;
 
@@ -41,30 +42,31 @@ namespace QuizApp.Infrastructure.Persistence.Repositories
 
         }
 
-        public async Task<List<DashboardQuizListItemDto>> GetQuizzesPagedAsync(string userId, int pageNumber, int pageSize, CancellationToken ct = default)
+        public async Task<PagedResult<DashboardQuizListItemDto>> GetQuizzesPagedAsync(string userId, PaginationRequest request, CancellationToken ct = default)
         {
+            // base query : a query that retrieves quizzes created by the current user, without tracking changes to the entities in the context.
             var query = _context.Quizzes
                 .AsNoTracking()
                 .Where(q => q.CreatedByUserId == userId);
 
+            var totalCount = await query.CountAsync(ct);
 
-            var pagedquery = query
+            var items = await query
                 .OrderByDescending(q => q.CreatedAt)
                 .ThenByDescending(q => q.Id)
-                .Skip((pageNumber - 1) * pageSize)
-                .Take(pageSize);
-
-            return await pagedquery
-                .Select( q => new DashboardQuizListItemDto(
+                .Skip((request.PageNumber - 1) * request.PageSize)
+                .Take(request.PageSize)
+                .Select(q => new DashboardQuizListItemDto(
                     q.PublicCode,
                     q.Title,
                     q.Status,
                     q.Questions.Count,
                     q.Attempts.Count,
                     q.CreatedAt
-
                 ))
                 .ToListAsync(ct);
+            
+            return new PagedResult<DashboardQuizListItemDto>(items, totalCount, request.PageNumber, request.PageSize);
         }
 
         public async Task<List<DashboardAttemptDataDto>> GetRecentAttemptsOnMyQuizzesAsync(string userId, int count, CancellationToken ct = default)
