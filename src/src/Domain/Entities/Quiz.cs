@@ -67,7 +67,7 @@ namespace QuizApp.Domain.Entities
 
         public void UpdateDetails(string title, string? description, string category, DifficultyLevel difficulty, int timeLimitMinutes)
         {
-            if (Status == QuizStatus.Active) throw new QuizNotEditableException();
+            if (Status != QuizStatus.Draft) throw new QuizNotEditableException();
 
             ArgumentNullException.ThrowIfNull(title);
             ArgumentNullException.ThrowIfNull(category);
@@ -106,9 +106,27 @@ namespace QuizApp.Domain.Entities
             Status = QuizStatus.Active;
         }
 
+        public void Archive()
+        {
+            if (Status != QuizStatus.Active)
+                throw new QuizCannotBeArchivedException();
+
+            Status = QuizStatus.Archived;
+        }
+
+        public void Reopen()
+        {
+            if (Status != QuizStatus.Archived)
+                throw new QuizCannotBeReopenedException();
+
+            Status = QuizStatus.Active;
+        }
 
         public void Delete()
         {
+            if (Status != QuizStatus.Draft)
+                throw new QuizCannotBeDeletedException(); //archived cannot be deleted
+
             if (IsDeleted) return; // Idempotency
 
             IsDeleted = true;
