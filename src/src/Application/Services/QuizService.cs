@@ -104,6 +104,23 @@ namespace QuizApp.Application.Services
             quiz.Publish();
             await _unitOfWork.SaveChangesAsync();
         }
+        public async Task ArchiveAsync(string quizPublicCode, string userId)
+        {
+            var quiz = await _quizRepository.GetActiveQuizForOwnerAsync(quizPublicCode, userId);
+            if (quiz is null) throw new EntityNotFoundException("Quiz", quizPublicCode);
+
+            quiz.Archive();
+            await _unitOfWork.SaveChangesAsync();
+        }
+        public async Task ReopenAsync(string quizPublicCode, string userId)
+        {
+            var quiz = await _quizRepository.GetArchivedQuizForOwnerAsync(quizPublicCode, userId);
+            if (quiz is null) throw new EntityNotFoundException("Quiz", quizPublicCode);
+
+            quiz.Reopen();
+            await _unitOfWork.SaveChangesAsync();
+        }
+
 
         public async Task<EditQuizDto?> GetQuizForEditAsync(string publicCode, string userId)
         {
