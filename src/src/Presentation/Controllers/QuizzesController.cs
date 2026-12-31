@@ -152,6 +152,21 @@ public class QuizzesController : Controller
         return RedirectToAction(nameof(Details), new { publicCode });
     }
 
+    [HttpPost]
+    public async Task<IActionResult> Archive(string publicCode)
+    {
+        await _quizService.ArchiveAsync(publicCode, User.GetUserId());
+        return RedirectToAction("Index", "Dashboard");
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Reopen(string publicCode)
+    {
+        await _quizService.ReopenAsync(publicCode, User.GetUserId());
+        return RedirectToAction("Index", "Dashboard");
+    }
+
+
     [HttpGet]
     public async Task<IActionResult> Edit(string publicCode)
     {
