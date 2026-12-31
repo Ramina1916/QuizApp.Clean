@@ -69,6 +69,9 @@ public sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logge
             // 409 - Valid request but invalid current resource state
             QuizNotEditableException => StatusCodes.Status409Conflict,
             QuizCannotBePublishedException => StatusCodes.Status409Conflict,
+            QuizCannotBeArchivedException => StatusCodes.Status409Conflict,
+            QuizCannotBeReopenedException => StatusCodes.Status409Conflict,
+            QuizCannotBeDeletedException => StatusCodes.Status409Conflict,
             QuestionTypeChangeConflictException => StatusCodes.Status409Conflict,
             AttemptAlreadyCompletedException => StatusCodes.Status409Conflict,
             AttemptExpiredException => StatusCodes.Status409Conflict,
