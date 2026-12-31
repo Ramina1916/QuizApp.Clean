@@ -11,7 +11,10 @@ namespace QuizApp.Application.Interfaces
         Task AddQuestionAsync(string quizPublicCode, string userId, CreateQuestionDto newQuestion);
         Task<string> RemoveQuestionAsync(int questionId, string quizPublicCode, string userId);
         Task RemoveQuizAsync(string quizPublicCode, string userId);
+
         Task PublishAsync(string quizPublicCode, string userId);
+        Task ArchiveAsync(string quizPublicCode, string userId);
+        Task ReopenAsync(string quizPublicCode, string userId);
 
         Task<EditQuizDto?> GetQuizForEditAsync(string publicCode, string userId);
 
