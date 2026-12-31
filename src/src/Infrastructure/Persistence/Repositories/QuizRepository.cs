@@ -56,12 +56,24 @@ public class QuizRepository : Repository<Quiz>, IQuizRepository
                                      q.Status == QuizStatus.Draft, cancellationToken);
     }
 
-    public Task<Quiz?> GetActiveQuizForAttemptAsync(string publicCode, CancellationToken cancellationToken = default)
+    public async Task<Quiz?> GetActiveQuizForAttemptAsync(string publicCode, CancellationToken cancellationToken = default)
     {
-        return _context.Quizzes
+        return await _context.Quizzes
             .AsNoTracking()
             .Include(q => q.Questions)
             .FirstOrDefaultAsync(q => q.PublicCode == publicCode && q.Status == QuizStatus.Active, cancellationToken);
+    }
+
+    public async Task<Quiz?> GetActiveQuizForOwnerAsync(string publicCode, string userId, CancellationToken cancellationToken = default)
+    {
+        return await _context.Quizzes
+            .FirstOrDefaultAsync(q => q.PublicCode == publicCode && q.Status == QuizStatus.Active && q.CreatedByUserId == userId, cancellationToken);
+    }
+
+    public async Task<Quiz?> GetArchivedQuizForOwnerAsync(string publicCode, string userId, CancellationToken cancellationToken = default)
+    {
+        return await _context.Quizzes
+            .FirstOrDefaultAsync(q => q.PublicCode == publicCode && q.Status == QuizStatus.Archived && q.CreatedByUserId == userId, cancellationToken);
     }
 
     public void AddQuestion(Question question)
