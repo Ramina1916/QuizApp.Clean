@@ -4,56 +4,167 @@
     ViewData["Title"] = "Create New Quiz";
 }
 
-<div class="page-container">
-    <h1>Create a New Quiz</h1>
-    <p class="text-muted">Fill in the details below. You can add questions on the next screen.</p>
+<div class="create-quiz-page">
 
-    <form asp-action="Create" method="post"> 
-        @Html.AntiForgeryToken()
-        <div class="form-group">
-            <label asp-for="Title"></label>
-            <input asp-for="Title" class="form-input"/>
-            <span asp-validation-for="Title" class="text-danger"></span>
+    <div class="create-quiz-header">
+        <div class="header-icon">
+            <i class="bi bi-journal-plus"></i>
         </div>
 
-        <div class="form-group">
-            <label asp-for="Description"></label>
-            <textarea asp-for="Description" class="form-input" rows="3"></textarea>
-            <span asp-validation-for="Description" class="text-danger"></span>
+        <div>
+            <h1>Create a New Quiz</h1>
+            <p>Set up your quiz details before adding questions.</p>
+        </div>
+    </div>
+
+    <div class="create-quiz-card">
+
+        <div class="card-heading">
+            <h2>Quiz Information</h2>
+            <span class="required-note">* Required fields</span>
         </div>
 
-        <div class="admin-form-grid">
-            <div class="form-group">
-                <label asp-for="Category"></label>
-                <input asp-for="Category" class="form-input" placeholder="e.g., Programming, History" />
-                <span asp-validation-for="Category" class="text-danger"></span>
+        <form asp-action="Create" method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="validation-summary">
             </div>
 
-            <div class="form-group">
-                <label asp-for="Difficulty"></label>
-                <select asp-for="Difficulty" class="form-input" asp-items="Html.GetEnumSelectList<QuizApp.Domain.Enums.DifficultyLevel>()">
-                    <option value="">Select Difficulty</option>
-                </select>
-                <span asp-validation-for="Difficulty" class="text-danger"></span>
+            <!-- Basic Information -->
+            <div class="form-section">
+
+                <h3>Basic Information</h3>
+
+                <div class="form-group">
+                    <label asp-for="Title">
+                        Quiz Title <span class="required">*</span>
+                    </label>
+
+                    <input asp-for="Title"
+                           class="form-input"
+                           placeholder="e.g. C# Fundamentals" />
+
+                    <span asp-validation-for="Title"
+                          class="text-danger">
+                    </span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Description"></label>
+
+                    <textarea asp-for="Description"
+                              class="form-input"
+                              rows="4"
+                              placeholder="Describe what participants will learn in this quiz...">
+                    </textarea>
+
+                    <span asp-validation-for="Description"
+                          class="text-danger">
+                    </span>
+
+                    <small class="field-hint">
+                        Provide a short description to help participants
+                        understand the quiz.
+                    </small>
+                </div>
+
             </div>
 
-            <div class="form-group">
-                <label asp-for="TimeLimitMinutes"></label>
-                <input asp-for="TimeLimitMinutes" type="number" class="form-input" />
-                <span asp-validation-for="TimeLimitMinutes" class="text-danger"></span>
-            </div>
-        </div>
+            <!-- Quiz Settings -->
+            <div class="form-section">
 
-        <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
-            <button type="submit" class="btn btn-primary btn-lg">Create Quiz</button>
-            <a asp-action="Index" class="btn btn-secondary btn-lg">Cancel</a>
-        </div>
-    </form>
+                <h3>Quiz Settings</h3>
+
+                <div class="settings-grid">
+
+                    <div class="form-group">
+                        <label asp-for="Category"></label>
+
+                        <input asp-for="Category"
+                               class="form-input"
+                               placeholder="e.g. Programming" />
+
+                        <span asp-validation-for="Category"
+                              class="text-danger">
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Difficulty"></label>
+
+                        <select asp-for="Difficulty"
+                                class="form-input"
+                                asp-items="Html.GetEnumSelectList<QuizApp.Domain.Enums.DifficultyLevel>()">
+
+                            <option value="">Select difficulty</option>
+
+                        </select>
+
+                        <span asp-validation-for="Difficulty"
+                              class="text-danger">
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="TimeLimitMinutes"></label>
+
+                        <div class="input-with-suffix">
+                            <input asp-for="TimeLimitMinutes"
+                                   type="number"
+                                   class="form-input"
+                                   min="1"
+                                   max="120"
+                                   placeholder="30" />
+
+                            <span class="input-suffix">Minutes</span>
+                        </div>
+
+                        <span asp-validation-for="TimeLimitMinutes"
+                              class="text-danger">
+                        </span>
+
+                        <small class="field-hint">
+                            Set a time limit between 1 and 120 minutes.
+                        </small>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+
+                <a asp-action="Index" class="btn-cancel">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn-create">
+                    <i class="bi bi-plus-lg"></i>
+                    Create Quiz
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <div class="create-quiz-footer">
+        <i class="bi bi-info-circle"></i>
+        You can add questions and configure their answers after creating your quiz.
+    </div>
+
 </div>
 
-<!-- This section loads the client-side validation scripts -->
 @section Scripts {
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/create-quiz.css"
+          asp-append-version="true" />
 }
